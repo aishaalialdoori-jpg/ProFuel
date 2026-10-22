@@ -2924,3 +2924,20 @@ body {
         margin-bottom: 0.75rem;
         font-size: 1.4rem;
     }
+
+.stripe-field {
+    padding: 0.8rem 1rem;
+    background: var(--pf-white);
+    border: 1px solid #D1D5DB;
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .stripe-field.StripeElement--focus {
+        border-color: var(--pf-orange);
+        box-shadow: 0 0 0 0.2rem rgba(255, 90, 31, 0.25);
+    }
+
+    .stripe-field.StripeElement--invalid {
+        border-color: #B91C1C;
+    }

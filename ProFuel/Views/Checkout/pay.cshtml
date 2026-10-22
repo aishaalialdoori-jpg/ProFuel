@@ -1,9 +1,6 @@
 ﻿@model PayViewModel
 @{
     ViewData["Title"] = T["Payment"].Value;
-
-    // With test keys (pk_test_...) a box shows the Stripe test cards, so anyone can try the payment
-    var testMode = (Model.PublishableKey ?? "").StartsWith("pk_test_", StringComparison.Ordinal);
 }
 
 <div class="container-pf checkout">
@@ -21,23 +18,34 @@
                 }
                 else
                 {
-                    @if (testMode)
-                    {
-                        <div class="alert alert-warning" role="status">
-                            <strong>@T["Test mode: no real money is taken. Real cards do not work here."]</strong>
-                            <div>@T["Test card"]: <code dir="ltr">4242 4242 4242 4242</code></div>
-                            <div>@T["Expiry: any future date, for example 12/34. Security code: any 3 digits, for example 123."]</div>
-                            <div class="mt-1">@T["Card that gets declined (to test a failed payment)"]: <code dir="ltr">4000 0000 0000 0002</code></div>
-                        </div>
-                    }
-
                     <p class="text-muted-pf">@T["Your card details are entered securely and never touch our server."]</p>
 
                     <form id="payment-form"
                           data-publishable-key="@Model.PublishableKey"
                           data-client-secret="@Model.ClientSecret"
                           data-return-url="@Model.ReturnUrl">
-                        <div id="payment-element"></div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="card-name">@T["Name on card"]</label>
+                            <input id="card-name" class="form-control" autocomplete="cc-name" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">@T["Card number"]</label>
+                            <div id="card-number" class="stripe-field"></div>
+                        </div>
+
+                        <div class="row-2">
+                            <div class="mb-3">
+                                <label class="form-label">@T["Expiry"]</label>
+                                <div id="card-expiry" class="stripe-field"></div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">@T["Security code"]</label>
+                                <div id="card-cvc" class="stripe-field"></div>
+                            </div>
+                        </div>
+
                         <p id="payment-message" class="pay-message" role="alert"></p>
                         <button id="payBtn" type="submit" class="btn-pf btn-pf-block btn-lg-pf">
                             @T["Pay"] <span dir="ltr">@Money.Format(Model.Order.Total)</span>
