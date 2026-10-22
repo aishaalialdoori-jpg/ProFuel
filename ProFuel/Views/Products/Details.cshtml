@@ -1,0 +1,358 @@
+﻿@model ProductDetailsViewModel
+@using System.Globalization
+@using Microsoft.Extensions.Options
+@inject IOptions<StoreSettings> Store
+@{
+    var prod = Model.Product;
+    var name = Lang.Pick(prod.Name, prod.NameAr);
+    ViewData["Title"] = name;
+
+    var variants = prod.Variants.Where(v => v.IsActive).OrderBy(v => v.Price).ToList();
+    var initial = variants.FirstOrDefault(v => v.StockQuantity > 0) ?? variants.FirstOrDefault();
+    var images = prod.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageUrl).ToList();
+    if (images.Count == 0) images.Add("/images/placeholder.svg");
+
+    var description = Lang.Pick(prod.Description, prod.DescriptionAr);
+    var howToUse = Lang.Pick(prod.HowToUse, prod.HowToUseAr);
+    var bestServed = Lang.Pick(prod.BestServedIn, prod.BestServedInAr);
+    var categoryName = prod.Category == null ? "" : Lang.Pick(prod.Category.Name, prod.Category.NameAr);
+
+    Func<double, string> stars = avg =>
+    {
+        var filled = (int)Math.Round(avg, MidpointRounding.AwayFromZero);
+        return new string('★', filled) + new string('☆', 5 - filled);
+    };
+
+    Func<ApplicationUser?, string> reviewer = user =>
+    {
+        var full = user?.FullName?.Trim();
+        if (string.IsNullOrEmpty(full)) return T["Customer"].Value;
+        var bits = full.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return bits.Length > 1 ? bits[0] + " " + bits[^1][0] + "." : bits[0];
+    };
+
+    var loginUrl = Url.Action("Login", "Account", new { returnUrl = Context.Request.Path.Value });
+}
+
+<div class="container-pf product-page" id="productDetail"
+     data-low-threshold="@Store.Value.LowStockThreshold">
+
+    <nav class="breadcrumb-pf" aria-label="@T["Breadcrumb"]">
+        <a href="~/">@T["Home"]</a> <span aria-hidden="true">/</span>
+        <a href="~/Products">@T["Catalog"]</a> <span aria-hidden="true">/</span>
+        <span>@name</span>
+    </nav>
+
+    <div class="product-layout">
+
+        <!-- ===== Image carousel ===== -->
+        <div>
+            <div id="productCarousel" class="carousel slide product-gallery" data-bs-ride="false">
+                @if (images.Count > 1)
+                {
+                    <div class="carousel-indicators">
+                        @for (var i = 0; i < images.Count; i++)
+                        {
+                            <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="@i"
+                                    class="@(i == 0 ? "active" : "")" aria-current="@(i == 0 ? "true" : null)"
+                                    aria-label="@T["Slide {0}", i + 1]"></button>
+                        }
+                    </div>
+                }
+                <div class="carousel-inner">
+                    @for (var i = 0; i < images.Count; i++)
+                    {
+                        <div class="carousel-item @(i == 0 ? "active" : "")">
+                            <img src="@images[i]" class="d-block w-100" alt="@name" />
+                        </div>
+                    }
+                </div>
+                @if (images.Count > 1)
+                {
+                    <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">@T["Previous"]</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">@T["Next"]</span>
+                    </button>
+                }
+            </div>
+        </div>
+
+        <!-- ===== Info ===== -->
+        <div class="product-info">
+            <p class="product-card-cat">@categoryName</p>
+            <h1 class="product-title">@name</h1>
+
+            <p class="rating-line">
+                @if (Model.ReviewCount > 0)
+                {
+                    <a href="#reviews">
+                        <span class="stars" aria-hidden="true">@stars(Model.AverageRating)</span>
+                        <span>@Model.AverageRating.ToString("0.0", CultureInfo.InvariantCulture) · @T["{0} reviews", Model.ReviewCount]</span>
+                    </a>
+                }
+                else
+                {
+                    <a href="#reviews" class="text-muted-pf">@T["No reviews yet."]</a>
+                }
+            </p>
+
+            <p class="product-price" id="priceDisplay" dir="ltr">@(initial == null ? "" : Money.Format(initial.Price))</p>
+            <p class="filter-hint">@T["VAT and shipping are calculated at checkout."]</p>
+
+            <div class="tag-row">
+                @if (prod.IsVegetarian) { <span class="tag">@T["Vegetarian"]</span> }
+                @if (prod.IsVegan) { <span class="tag">@T["Vegan"]</span> }
+                @if (prod.IsGlutenFree) { <span class="tag">@T["Gluten-free"]</span> }
+            </div>
+
+            <p class="product-description">@description</p>
+
+            @if (Model.SameCategory.Count > 1)
+            {
+                <div class="option-group">
+                    <p class="option-label">@T["Flavor"]: <strong>@name</strong></p>
+                    <div class="option-row">
+                        @foreach (var f in Model.SameCategory)
+                        {
+                            <a class="opt-btn @(f.Id == prod.Id ? "active" : "")"
+                               href="@Url.Content("~/Products/" + f.Slug)"
+                               aria-current="@(f.Id == prod.Id ? "true" : null)">@Lang.Pick(f.Name, f.NameAr)</a>
+                        }
+                    </div>
+                </div>
+            }
+
+            @if (variants.Count > 0)
+            {
+                <div class="option-group">
+                    <p class="option-label">@T["Size"]</p>
+                    <div class="option-row" id="sizeRow">
+                        @foreach (var v in variants)
+                        {
+                            <button type="button"
+                                    class="opt-btn size-btn @(v.Id == initial?.Id ? "active" : "") @(v.StockQuantity <= 0 ? "soldout" : "")"
+                                    data-variant-id="@v.Id"
+                                    data-price="@Money.Format(v.Price)"
+                                    data-stock="@v.StockQuantity">@v.Size</button>
+                        }
+                    </div>
+                </div>
+
+                <p class="stock-status" id="stockStatus"
+                   data-in="@T["In stock"]" data-low="@T["Only {0} left"]" data-out="@T["Sold out"]"></p>
+
+                <div class="buy-row">
+                    <div class="qty" role="group" aria-label="@T["Quantity"]">
+                        <button type="button" id="qtyMinus" aria-label="@T["Decrease quantity"]">−</button>
+                        <input type="number" id="qtyInput" value="1" min="1" max="20" inputmode="numeric" aria-label="@T["Quantity"]" />
+                        <button type="button" id="qtyPlus" aria-label="@T["Increase quantity"]">+</button>
+                    </div>
+                    <button type="button" class="btn-pf" id="addToCartBtn">@T["Add to cart"]</button>
+                </div>
+                <button type="button" class="btn-pf btn-pf-outline btn-pf-block" id="buyNowBtn">@T["Buy it now"]</button>
+            }
+
+            <button type="button" class="wishlist-btn @(Model.IsWishlisted ? "active" : "")" id="wishlistBtn"
+                    data-product-id="@prod.Id"
+                    data-url="@Url.Content("~/Wishlist/Toggle")"
+                    data-login="@loginUrl"
+                    data-wishlist-url="@Url.Content("~/Wishlist")"
+                    data-label-add="@T["Add to wishlist"]"
+                    data-label-in="@T["In your wishlist"]"
+                    data-msg-added="@T["Added to wishlist"]"
+                    data-msg-removed="@T["Removed from wishlist"]"
+                    data-msg-view="@T["View wishlist"]"
+                    aria-pressed="@(Model.IsWishlisted ? "true" : "false")">
+                <span class="heart" aria-hidden="true">♥</span>
+                <span class="wishlist-label">@(Model.IsWishlisted ? T["In your wishlist"] : T["Add to wishlist"])</span>
+            </button>
+
+            <!-- ===== Info sections ===== -->
+            <div class="accordion pf-accordion" id="detailsAccordion">
+
+                @if (!string.IsNullOrWhiteSpace(prod.Ingredients))
+                {
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#acc-ingredients" aria-expanded="true">@T["Ingredients"]</button>
+                        </h2>
+                        <div id="acc-ingredients" class="accordion-collapse collapse show" data-bs-parent="#detailsAccordion">
+                            <div class="accordion-body">@prod.Ingredients</div>
+                        </div>
+                    </div>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(prod.AllergenInfo))
+                {
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc-allergen" aria-expanded="false">@T["Allergen info"]</button>
+                        </h2>
+                        <div id="acc-allergen" class="accordion-collapse collapse" data-bs-parent="#detailsAccordion">
+                            <div class="accordion-body"><strong>@prod.AllergenInfo</strong></div>
+                        </div>
+                    </div>
+                }
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc-nutrition" aria-expanded="false">@T["Nutrition facts"]</button>
+                    </h2>
+                    <div id="acc-nutrition" class="accordion-collapse collapse" data-bs-parent="#detailsAccordion">
+                        <div class="accordion-body">
+                            <table class="nutrition-table">
+                                <caption>@T["Per serving"]</caption>
+                                <tbody>
+                                    <tr><th scope="row">@T["Protein"]</th><td dir="ltr">@(prod.ProteinPerServing) g</td></tr>
+                                    <tr><th scope="row">@T["Calories"]</th><td dir="ltr">@prod.Calories</td></tr>
+                                    <tr><th scope="row">@T["Carbs"]</th><td dir="ltr">@(prod.CarbsGrams) g</td></tr>
+                                    <tr><th scope="row">@T["Fat"]</th><td dir="ltr">@(prod.FatGrams.ToString("0.#", CultureInfo.InvariantCulture)) g</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(howToUse))
+                {
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc-howto" aria-expanded="false">@T["How to use"]</button>
+                        </h2>
+                        <div id="acc-howto" class="accordion-collapse collapse" data-bs-parent="#detailsAccordion">
+                            <div class="accordion-body">@howToUse</div>
+                        </div>
+                    </div>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(bestServed))
+                {
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc-serve" aria-expanded="false">@T["Best ways to serve"]</button>
+                        </h2>
+                        <div id="acc-serve" class="accordion-collapse collapse" data-bs-parent="#detailsAccordion">
+                            <div class="accordion-body">@bestServed</div>
+                        </div>
+                    </div>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(prod.StorageTips))
+                {
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc-storage" aria-expanded="false">@T["Storage tips"]</button>
+                        </h2>
+                        <div id="acc-storage" class="accordion-collapse collapse" data-bs-parent="#detailsAccordion">
+                            <div class="accordion-body">@prod.StorageTips</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Reviews ===== -->
+    <section class="reviews-section" id="reviews">
+        <h2 class="section-title">@T["Reviews"]</h2>
+
+        @if (TempData["ReviewMessage"] is string reviewOk)
+        {
+            <div class="alert alert-success" role="status">@reviewOk</div>
+        }
+        @if (TempData["ReviewError"] is string reviewBad)
+        {
+            <div class="alert alert-danger" role="alert">@reviewBad</div>
+        }
+
+        <div class="reviews-grid">
+            <div>
+                @if (Model.ReviewCount == 0)
+                {
+                    <p class="text-muted-pf">@T["No reviews yet. Be the first to review this product."]</p>
+                }
+                else
+                {
+                    <p class="review-average">
+                        <span class="review-average-number" dir="ltr">@Model.AverageRating.ToString("0.0", CultureInfo.InvariantCulture)</span>
+                        <span class="stars" aria-hidden="true">@stars(Model.AverageRating)</span>
+                        <span class="text-muted-pf">@T["{0} reviews", Model.ReviewCount]</span>
+                    </p>
+
+                    @foreach (var r in Model.Reviews)
+                    {
+                        <article class="review">
+                            <div class="review-head">
+                                <strong>@reviewer(r.User)</strong>
+                                <span class="text-muted-pf" dir="ltr">@r.CreatedAt.ToString("d MMM yyyy", CultureInfo.InvariantCulture)</span>
+                            </div>
+                            <div class="stars" aria-label="@r.Rating / 5">@stars(r.Rating)</div>
+                            @if (!string.IsNullOrWhiteSpace(r.Comment))
+                            {
+                                <p class="review-text">@r.Comment</p>
+                            }
+                        </article>
+                    }
+                }
+            </div>
+
+            <div class="review-form-box">
+                <h3>@T["Write a review"]</h3>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <form asp-controller="Reviews" asp-action="Save" method="post">
+                        <input type="hidden" name="productId" value="@prod.Id" />
+
+                        <fieldset class="rating-input">
+                            <legend>@T["Your rating"]</legend>
+                            @for (var star = 5; star >= 1; star--)
+                            {
+                                <label>
+                                    <input type="radio" name="rating" value="@star" required
+                                           checked="@(Model.MyReview?.Rating == star)" />
+                                    <span class="rating-pill" dir="ltr">@star ★</span>
+                                </label>
+                            }
+                        </fieldset>
+
+                        <div class="mb-3">
+                            <label for="reviewComment" class="form-label">@T["Your review (optional)"]</label>
+                            <textarea id="reviewComment" name="comment" rows="4" maxlength="1000"
+                                      class="form-control">@Model.MyReview?.Comment</textarea>
+                        </div>
+
+                        <button type="submit" class="btn-pf">@T["Submit review"]</button>
+                    </form>
+                }
+                else
+                {
+                    <p><a class="btn-pf btn-pf-outline" href="@loginUrl">@T["Log in to write a review"]</a></p>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== You may also like ===== -->
+    @if (Model.Related.Count > 0)
+    {
+        <section class="related-section">
+            <h2 class="section-title">@T["You may also like"]</h2>
+            <div class="product-grid">
+                @foreach (var rel in Model.Related)
+                {
+                    <partial name="_ProductCard" model="rel" />
+                }
+            </div>
+        </section>
+    }
+
+    <div id="pfAjaxToken" hidden>@Html.AntiForgeryToken()</div>
+</div>
+
+@section Scripts {
+    <script src="~/js/products.js" asp-append-version="true"></script>
+}

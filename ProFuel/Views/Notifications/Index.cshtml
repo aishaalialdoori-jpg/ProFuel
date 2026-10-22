@@ -1,0 +1,48 @@
+﻿@model List<Notification>
+@using System.Globalization
+@{
+    ViewData["Title"] = T["Notifications"].Value;
+    var unread = Model.Count(n => !n.IsRead);
+}
+
+<div class="container-pf catalog">
+    <div class="order-head">
+        <h1 class="page-title" style="margin:0">@T["Notifications"]</h1>
+
+        @if (unread > 0)
+        {
+            <form asp-controller="Notifications" asp-action="MarkAllRead" method="post">
+                <button type="submit" class="btn-pf btn-pf-outline">@T["Mark all as read"]</button>
+            </form>
+        }
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <p>@T["No notifications yet."]</p>
+        </div>
+    }
+    else
+    {
+        <ul class="notif-list">
+            @foreach (var n in Model)
+            {
+                <li>
+                    <a class="notif-item @(n.IsRead ? "" : "unread")" href="@Url.Content("~/Notifications/Open/" + n.Id)">
+                        <span class="notif-dot" aria-hidden="true"></span>
+                        <span class="notif-body">
+                            <strong>@n.Title</strong>
+                            @if (!n.IsRead)
+                            {
+                                <span class="notif-new">@T["New"]</span>
+                            }
+                            <span class="notif-message">@n.Message</span>
+                            <span class="notif-date text-muted-pf" dir="ltr">@n.CreatedAt.AddHours(4).ToString("d MMM yyyy, HH:mm", CultureInfo.InvariantCulture)</span>
+                        </span>
+                    </a>
+                </li>
+            }
+        </ul>
+    }
+</div>

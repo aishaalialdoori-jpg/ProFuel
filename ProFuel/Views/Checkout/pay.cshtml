@@ -1,0 +1,71 @@
+﻿@model PayViewModel
+@{
+    ViewData["Title"] = T["Payment"].Value;
+
+    // With test keys (pk_test_...) a box shows the Stripe test cards, so anyone can try the payment
+    var testMode = (Model.PublishableKey ?? "").StartsWith("pk_test_", StringComparison.Ordinal);
+}
+
+<div class="container-pf checkout">
+    <h1 class="page-title">@T["Payment"]</h1>
+
+    <div class="checkout-layout">
+        <div class="checkout-main">
+            <section class="checkout-section">
+                <p>@T["Order"] <strong dir="ltr">@Model.Order.OrderNumber</strong></p>
+
+                @if (!string.IsNullOrEmpty(Model.Error))
+                {
+                    <div class="alert alert-danger" role="alert">@Model.Error</div>
+                    <a class="btn-pf btn-pf-outline" href="~/Checkout">@T["Back to checkout"]</a>
+                }
+                else
+                {
+                    @if (testMode)
+                    {
+                        <div class="alert alert-warning" role="status">
+                            <strong>@T["Test mode: no real money is taken. Real cards do not work here."]</strong>
+                            <div>@T["Test card"]: <code dir="ltr">4242 4242 4242 4242</code></div>
+                            <div>@T["Expiry: any future date, for example 12/34. Security code: any 3 digits, for example 123."]</div>
+                            <div class="mt-1">@T["Card that gets declined (to test a failed payment)"]: <code dir="ltr">4000 0000 0000 0002</code></div>
+                        </div>
+                    }
+
+                    <p class="text-muted-pf">@T["Your card details are entered securely and never touch our server."]</p>
+
+                    <form id="payment-form"
+                          data-publishable-key="@Model.PublishableKey"
+                          data-client-secret="@Model.ClientSecret"
+                          data-return-url="@Model.ReturnUrl">
+                        <div id="payment-element"></div>
+                        <p id="payment-message" class="pay-message" role="alert"></p>
+                        <button id="payBtn" type="submit" class="btn-pf btn-pf-block btn-lg-pf">
+                            @T["Pay"] <span dir="ltr">@Money.Format(Model.Order.Total)</span>
+                        </button>
+                    </form>
+
+                    <p class="terms-note">@T["Payments are processed securely by Stripe."]</p>
+
+                    <p class="terms-note">
+                        @T["By paying you agree to our"]
+                        <a href="~/Policies/Terms">@T["Terms of service"]</a>,
+                        <a href="~/Policies/Refund">@T["Refund policy"]</a> @T["and"]
+                        <a href="~/Policies/Privacy">@T["Privacy policy"]</a>.
+                    </p>
+                }
+            </section>
+        </div>
+
+        <aside class="checkout-summary">
+            <partial name="_OrderSummary" model="Model.Order" />
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+    @if (string.IsNullOrEmpty(Model.Error))
+    {
+        <script src="https://js.stripe.com/v3/"></script>
+        <script src="~/js/pay.js" asp-append-version="true"></script>
+    }
+}

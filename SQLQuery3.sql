@@ -1,0 +1,1 @@
+﻿UPDATE DiscountCodes SET IsPublic = 1 WHERE Code = 'WELCOME15';

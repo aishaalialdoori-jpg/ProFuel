@@ -1,0 +1,115 @@
+﻿@model CompleteViewModel
+@using System.Globalization
+@{
+    var order = Model.Order;
+    var isCod = order.PaymentMethod == PaymentMethod.CashOnDelivery;
+    ViewData["Title"] = Model.Failed ? T["Payment failed"].Value
+                       : Model.Confirming ? T["Confirming your payment…"].Value
+                       : T["Order confirmed"].Value;
+}
+
+<div class="container-pf checkout">
+
+    @if (Model.Failed)
+    {
+        <div class="result-card">
+            <h1 class="page-title">@T["Payment failed"]</h1>
+            <p>@T["Your payment was not completed. You can try again."]</p>
+            @if (order.Status != OrderStatus.Cancelled)
+            {
+                <a class="btn-pf" href="@Url.Content("~/Checkout/Pay")?t=@Uri.EscapeDataString(Model.Token)">@T["Try again"]</a>
+            }
+            else
+            {
+                <a class="btn-pf" href="~/Products">@T["Continue shopping"]</a>
+            }
+        </div>
+    }
+    else if (Model.Confirming)
+    {
+        <div class="result-card" id="confirming"
+             data-status-url="@Url.Content("~/Checkout/Status")?t=@Uri.EscapeDataString(Model.Token)">
+            <div class="spinner" aria-hidden="true"></div>
+            <h1 class="page-title">@T["Confirming your payment…"]</h1>
+            <p>@T["This usually takes a few seconds. Please don't close this page."]</p>
+            <p id="confirmingSlow" class="text-muted-pf" hidden>
+                @T["Your payment is taking longer than usual to confirm. We'll email you as soon as it's done."]
+            </p>
+        </div>
+    }
+    else
+    {
+        <div class="result-card">
+            <div class="check-badge" aria-hidden="true">✓</div>
+            <h1 class="page-title">@T["Thank you, {0}!", order.FirstName]</h1>
+            <p>@T["Your order {0} is confirmed.", order.OrderNumber]</p>
+            <p class="text-muted-pf">@T["We sent a confirmation email to {0}.", order.Email]</p>
+            @if (string.IsNullOrEmpty(order.UserId))
+            {
+                <p class="text-muted-pf">@T["Since you ordered as a guest, we will email you every update about this order (shipped, on the way, delivered)."]</p>
+            }
+
+            <div class="result-grid">
+                <div>
+                    <h2>@T["Payment"]</h2>
+                    @if (isCod)
+                    {
+                        <p>@T["Cash on delivery"]<br />
+                           <span class="text-muted-pf">@T["Please pay {0} in cash when your order arrives.", Money.Format(order.Total)]</span></p>
+                    }
+                    else
+                    {
+                        <p>@T["Paid by card"]</p>
+                    }
+
+                    <h2>@T["Estimated delivery"]</h2>
+                    <p dir="ltr">@(order.EstimatedDeliveryDate?.ToString("d MMM yyyy", CultureInfo.InvariantCulture))</p>
+
+                    <h2>@T["Delivery address"]</h2>
+                    <p>
+                        @order.FirstName @order.LastName<br />
+                        @order.Address@(string.IsNullOrWhiteSpace(order.Apartment) ? "" : ", " + order.Apartment)<br />
+                        @order.City, @order.Emirate
+                    </p>
+                </div>
+
+                <partial name="_OrderSummary" model="order" />
+            </div>
+
+            <div class="result-actions">
+                <a class="btn-pf" href="@Model.InvoiceUrl" target="_blank" rel="noopener">@T["View invoice"]</a>
+                <a class="btn-pf btn-pf-outline" href="~/Products">@T["Continue shopping"]</a>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @if (Model.Confirming)
+    {
+        <script>
+            (function () {
+                var box = document.getElementById('confirming');
+                if (!box) return;
+                var url = box.getAttribute('data-status-url');
+                var tries = 0;
+
+                function check() {
+                    tries++;
+                    fetch(url, { headers: { 'Accept': 'application/json' } })
+                        .then(function (res) { return res.json(); })
+                        .then(function (data) {
+                            if (data.status === 'paid' || data.status === 'failed') {
+                                window.location.reload();      // shows the result page
+                                return;
+                            }
+                            if (tries === 15) document.getElementById('confirmingSlow').hidden = false;
+                            if (tries < 60) setTimeout(check, 2000);
+                        })
+                        .catch(function () { if (tries < 60) setTimeout(check, 3000); });
+                }
+                setTimeout(check, 1500);
+            })();
+        </script>
+    }
+}

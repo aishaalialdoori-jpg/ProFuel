@@ -1,0 +1,32 @@
+﻿@model Order
+@using System.Globalization
+@using Microsoft.Extensions.Options
+@inject IOptions<StoreSettings> Store
+@{
+    var vatPercent = (Store.Value.VatRate * 100m).ToString("0.##", CultureInfo.InvariantCulture);
+}
+
+<div class="summary-box">
+    <h2 class="summary-title">@T["Order summary"]</h2>
+
+    <ul class="summary-lines">
+        @foreach (var item in Model.Items)
+        {
+            <li>
+                <span>@item.ProductName · @item.VariantName <span class="text-muted-pf" dir="ltr">× @item.Quantity</span></span>
+                <span dir="ltr">@Money.Format(item.LineTotal)</span>
+            </li>
+        }
+    </ul>
+
+    <dl class="cart-totals">
+        <div><dt>@T["Subtotal"]</dt><dd dir="ltr">@Money.Format(Model.Subtotal)</dd></div>
+        @if (Model.DiscountAmount > 0)
+        {
+            <div class="discount-row"><dt>@T["Discount"]</dt><dd dir="ltr">−@Money.Format(Model.DiscountAmount)</dd></div>
+        }
+        <div><dt>@T["Shipping"]</dt><dd dir="ltr">@Money.Format(Model.ShippingCost)</dd></div>
+        <div><dt>@T["VAT ({0}%)", vatPercent]</dt><dd dir="ltr">@Money.Format(Model.VatAmount)</dd></div>
+        <div class="cart-total-row"><dt>@T["Total"]</dt><dd dir="ltr">@Money.Format(Model.Total)</dd></div>
+    </dl>
+</div>

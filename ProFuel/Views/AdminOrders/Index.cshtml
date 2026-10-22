@@ -1,0 +1,73 @@
+﻿@model AdminOrderListViewModel
+@using System.Globalization
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Orders";
+    var inv = CultureInfo.InvariantCulture;
+}
+
+<form method="get" action="~/Admin/Orders" class="admin-toolbar">
+    <input type="search" name="q" value="@Model.Search" class="form-control" placeholder="Order number, name, email, phone…" />
+    <select name="status" class="form-select">
+        <option value="">All statuses</option>
+        @foreach (var s in Enum.GetValues<OrderStatus>())
+        {
+            <option value="@s" selected="@(string.Equals(Model.Status, s.ToString(), StringComparison.OrdinalIgnoreCase))">@s</option>
+        }
+    </select>
+    <select name="payment" class="form-select">
+        <option value="">All payments</option>
+        @foreach (var p in Enum.GetValues<PaymentStatus>())
+        {
+            <option value="@p" selected="@(string.Equals(Model.Payment, p.ToString(), StringComparison.OrdinalIgnoreCase))">@p</option>
+        }
+    </select>
+    <button type="submit" class="btn-pf btn-pf-outline btn-sm-pf">Filter</button>
+    <a href="~/Admin/Orders" class="hint">Clear</a>
+</form>
+
+<section class="admin-card">
+    <p class="hint">@Model.TotalCount orders. Unpaid card orders are cancelled automatically after 60 minutes.</p>
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr><th>Order</th><th>Date</th><th>Customer</th><th>Payment</th><th class="num">Total</th><th>Delivery</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model.Orders)
+                {
+                    <tr>
+                        <td><a href="~/Admin/Orders/@o.OrderNumber" dir="ltr"><strong>@o.OrderNumber</strong></a></td>
+                        <td dir="ltr">@o.CreatedAt.AddHours(4).ToString("d MMM yyyy HH:mm", inv)</td>
+                        <td>@o.FirstName @o.LastName<div class="hint" dir="ltr">@o.Email</div></td>
+                        <td>
+                            @(o.PaymentMethod == PaymentMethod.CashOnDelivery ? "Cash on delivery" : "Card")
+                            @switch (o.PaymentStatus)
+                            {
+                                case PaymentStatus.Paid:
+                                    <span class="pill pill-on">Paid</span>
+                                    break;
+                                case PaymentStatus.Pending:
+
+                                    <span class="pill pill-warn">Pending</span>
+                                    break;
+                                case PaymentStatus.Refunded:
+
+                                    <span class="pill pill-off">Refunded</span>
+                                    break;
+                                default:
+
+                                    <span class="pill pill-bad">Failed</span>
+                                    break;
+                            }
+                        </td>
+                        <td class="num" dir="ltr">@Money.Format(o.Total)</td>
+                        <td dir="ltr">@(o.EstimatedDeliveryDate?.ToString("d MMM", inv))</td>
+                        <td><partial name="_OrderStatusBadge" model="o.Status" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <partial name="_AdminPager" model="Model.Pager" />
+</section>

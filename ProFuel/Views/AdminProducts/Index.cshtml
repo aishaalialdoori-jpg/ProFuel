@@ -1,0 +1,76 @@
+﻿@model AdminProductListViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Products";
+}
+
+<div class="admin-toolbar">
+    <form method="get" action="~/Admin/Products" class="admin-toolbar grow" style="margin:0">
+        <input type="search" name="q" value="@Model.Search" class="form-control" placeholder="Search name or address…" />
+        <label class="form-check-label"><input type="checkbox" name="lowStock" value="true" class="form-check-input" checked="@Model.LowStockOnly" /> Low stock only</label>
+        <button type="submit" class="btn-pf btn-pf-outline btn-sm-pf">Filter</button>
+        <a href="~/Admin/Products" class="hint">Clear</a>
+    </form>
+    <a class="btn-pf" href="~/Admin/Products/Create">+ Add product</a>
+</div>
+
+<section class="admin-card">
+    <p class="hint">@Model.TotalCount products</p>
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr><th></th><th>Name</th><th>Type</th><th class="num">Price</th><th class="num">Stock</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Rows)
+                {
+                    var p = row.Product;
+                    <tr>
+                        <td><img class="thumb" src="@row.Image" alt="" /></td>
+                        <td>
+                            <a href="~/Admin/Products/Edit/@p.Id"><strong>@p.Name</strong></a>
+                            @if (!string.IsNullOrEmpty(p.NameAr))
+                            {
+                                <div class="hint">@p.NameAr</div>
+                            }
+                        </td>
+                        <td>@p.Category?.Name</td>
+                        <td class="num" dir="ltr">
+                            @(row.MinPrice == row.MaxPrice ? Money.Format(row.MinPrice) : Money.Format(row.MinPrice) + " – " + row.MaxPrice.ToString("N2", System.Globalization.CultureInfo.InvariantCulture))
+                        </td>
+                        <td class="num">
+                            @row.TotalStock
+                            @if (row.HasLowStock)
+                            {
+                                <span class="pill pill-warn">low</span>
+                            }
+                        </td>
+                        <td>
+                            @if (p.IsActive)
+                            {
+                                <span class="pill pill-on">Visible</span>
+                            }
+                            else
+                            {
+
+                                <span class="pill pill-off">Hidden</span>
+                            }
+                            @if (p.IsFeatured)
+                            {
+                                <span class="pill pill-warn">Featured</span>
+                            }
+                        </td>
+                        <td class="actions">
+                            <a class="btn-pf btn-pf-outline btn-sm-pf" href="~/Admin/Products/Edit/@p.Id">Edit</a>
+                            <form method="post" action="~/Admin/Products/ToggleActive/@p.Id">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn-pf btn-pf-outline btn-sm-pf">@(p.IsActive ? "Hide" : "Show")</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <partial name="_AdminPager" model="Model.Pager" />
+</section>

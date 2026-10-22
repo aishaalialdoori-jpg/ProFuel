@@ -1,0 +1,42 @@
+﻿@model DiscountEditViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = Model.Id == 0 ? "New discount code" : "Edit discount code";
+}
+
+<section class="admin-card" style="max-width:640px">
+    <form asp-controller="AdminDiscounts" asp-action="Save" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Code" class="form-label"></label>
+            <input asp-for="Code" class="form-control" dir="ltr" style="text-transform:uppercase" />
+            <span asp-validation-for="Code" class="text-danger"></span>
+            <div class="hint">Customers type this. Letters, numbers, dashes. It is saved in capitals.</div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="PercentOff" class="form-label"></label>
+            <input asp-for="PercentOff" type="number" min="1" max="100" class="form-control" />
+            <span asp-validation-for="PercentOff" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="ExpiresAt" class="form-label"></label>
+            <input asp-for="ExpiresAt" type="date" class="form-control" />
+            <div class="hint">The code works until the end of this day (UAE time). Leave empty for no end date.</div>
+        </div>
+        <div class="checks">
+            <div class="form-check"><input asp-for="IsActive" class="form-check-input" /><label asp-for="IsActive" class="form-check-label">Code is on</label></div>
+            <div class="form-check"><input asp-for="FirstOrderOnly" class="form-check-input" /><label asp-for="FirstOrderOnly" class="form-check-label"></label></div>
+            <div class="form-check"><input asp-for="OneUsePerCustomer" class="form-check-input" /><label asp-for="OneUsePerCustomer" class="form-check-label"></label></div>
+            <div class="form-check"><input asp-for="IsPublic" class="form-check-input" /><label asp-for="IsPublic" class="form-check-label"></label></div>
+        </div>
+
+        <button type="submit" class="btn-pf">Save code</button>
+        <a class="btn-pf btn-pf-outline" href="~/Admin/Discounts">Cancel</a>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

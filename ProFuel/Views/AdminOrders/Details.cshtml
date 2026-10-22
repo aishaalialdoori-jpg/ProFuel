@@ -1,0 +1,130 @@
+﻿@model AdminOrderDetailsViewModel
+@using System.Globalization
+@{
+    Layout = "_AdminLayout";
+    var order = Model.Order;
+    ViewData["Title"] = "Order " + order.OrderNumber;
+    var inv = CultureInfo.InvariantCulture;
+    var cancelled = order.Status == OrderStatus.Cancelled;
+}
+
+<div class="detail-grid">
+    <div>
+        <section class="admin-card">
+            <h2>Items</h2>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead><tr><th>Item</th><th class="num">Price</th><th class="num">Qty</th><th class="num">Total</th></tr></thead>
+                    <tbody>
+                        @foreach (var item in order.Items)
+                        {
+                            <tr>
+                                <td>@item.ProductName · @item.VariantName</td>
+                                <td class="num" dir="ltr">@Money.Format(item.UnitPrice)</td>
+                                <td class="num">@item.Quantity</td>
+                                <td class="num" dir="ltr">@Money.Format(item.LineTotal)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <dl class="kv" style="margin-top:1rem">
+                <div><dt>Subtotal</dt><dd dir="ltr">@Money.Format(order.Subtotal)</dd></div>
+                @if (order.DiscountAmount > 0)
+                {
+                    <div><dt>Discount</dt><dd dir="ltr">−@Money.Format(order.DiscountAmount)</dd></div>
+                }
+                <div><dt>Shipping</dt><dd dir="ltr">@Money.Format(order.ShippingCost)</dd></div>
+                <div><dt>VAT</dt><dd dir="ltr">@Money.Format(order.VatAmount)</dd></div>
+                <div><dt><strong>Total</strong></dt><dd dir="ltr"><strong>@Money.Format(order.Total)</strong></dd></div>
+            </dl>
+        </section>
+
+        <section class="admin-card">
+            <h2>Customer and delivery</h2>
+            <dl class="kv">
+                <div><dt>Name</dt><dd>@order.FirstName @order.LastName</dd></div>
+                <div><dt>Email</dt><dd dir="ltr"><a href="mailto:@order.Email">@order.Email</a></dd></div>
+                <div><dt>Phone</dt><dd dir="ltr">@order.Phone</dd></div>
+                <div><dt>Account</dt><dd>@(string.IsNullOrEmpty(order.UserId) ? "Guest checkout" : "Registered customer")</dd></div>
+                <div><dt>Deliver to</dt><dd>@order.Address@(string.IsNullOrWhiteSpace(order.Apartment) ? "" : ", " + order.Apartment), @order.City, @order.Emirate</dd></div>
+                @if (!order.BillingSameAsShipping)
+                {
+                    <div><dt>Billing address</dt><dd>@order.BillingAddress, @order.BillingCity, @order.BillingEmirate</dd></div>
+                }
+            </dl>
+        </section>
+    </div>
+
+    <div>
+        <section class="admin-card">
+            <h2>Order @order.OrderNumber</h2>
+            <dl class="kv">
+                <div><dt>Placed</dt><dd dir="ltr">@order.CreatedAt.AddHours(4).ToString("d MMM yyyy HH:mm", inv)</dd></div>
+                <div><dt>Status</dt><dd><partial name="_OrderStatusBadge" model="order.Status" /></dd></div>
+                <div><dt>Payment method</dt><dd>@(order.PaymentMethod == PaymentMethod.CashOnDelivery ? "Cash on delivery" : "Card (Stripe)")</dd></div>
+                <div><dt>Payment status</dt><dd>@order.PaymentStatus</dd></div>
+                @if (!string.IsNullOrEmpty(order.PaymentReference))
+                {
+                    <div><dt>Stripe payment</dt><dd dir="ltr">@order.PaymentReference</dd></div>
+                }
+                <div><dt>Delivery estimate</dt><dd dir="ltr">@(order.EstimatedDeliveryDate?.ToString("d MMM yyyy", inv) ?? "—")</dd></div>
+            </dl>
+            <p style="margin-top:1rem"><a class="btn-pf btn-pf-outline btn-sm-pf" href="@Model.InvoiceUrl" target="_blank" rel="noopener">Open invoice</a></p>
+        </section>
+
+        <section class="admin-card">
+            <h2>Update order</h2>
+
+            @if (cancelled)
+            {
+                <p class="hint">This order is cancelled and can't be changed. @(order.PaymentMethod == PaymentMethod.Card && order.PaymentStatus == PaymentStatus.Paid ? "It was paid by card. After you refund it in Stripe, mark it as refunded below." : "")</p>
+            }
+
+            <form method="post" action="~/Admin/Orders/@order.OrderNumber/Update">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label" for="status">Status</label>
+                    <select id="status" name="status" class="form-select" disabled="@cancelled">
+                        @foreach (var s in Enum.GetValues<OrderStatus>())
+                        {
+                            <option value="@s" selected="@(order.Status == s)">@(s == OrderStatus.OnTheWay ? "On the way" : s.ToString())</option>
+                        }
+                    </select>
+                    @if (cancelled)
+                    {
+                        <input type="hidden" name="status" value="@order.Status" />
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="estimatedDelivery">Estimated delivery date</label>
+                    <input id="estimatedDelivery" name="estimatedDelivery" type="date" class="form-control"
+                           value="@(order.EstimatedDeliveryDate?.ToString("yyyy-MM-dd", inv))" disabled="@cancelled" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="paymentStatus">Payment status</label>
+                    <select id="paymentStatus" name="paymentStatus" class="form-select">
+                        @foreach (var p in Enum.GetValues<PaymentStatus>())
+                        {
+                            <option value="@p" selected="@(order.PaymentStatus == p)">@p</option>
+                        }
+                    </select>
+                    <div class="hint">Cash on delivery: set to Paid when the cash is collected (it becomes Paid automatically on Delivered). Card orders: only change this to Refunded after refunding in Stripe.</div>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input type="checkbox" class="form-check-input" id="notify" name="notify" value="true" checked />
+                    <input type="hidden" name="notify" value="false" />
+                    <label class="form-check-label" for="notify">Notify the customer (bell and email) if the status changes</label>
+                </div>
+
+                <button type="submit" class="btn-pf">Save changes</button>
+            </form>
+        </section>
+    </div>
+</div>
+
+<p><a href="~/Admin/Orders">‹ Back to orders</a></p>

@@ -1,0 +1,182 @@
+﻿@model ProductEditViewModel
+@{
+    Layout = "_AdminLayout";
+    var isNew = Model.Id == 0;
+    ViewData["Title"] = isNew ? "Add product" : "Edit product";
+}
+
+<form asp-controller="AdminProducts" asp-action="Save" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <section class="admin-card">
+        <h2>Basics</h2>
+        <div class="form-grid">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NameAr" class="form-label"></label>
+                <input asp-for="NameAr" class="form-control" dir="rtl" />
+                <span asp-validation-for="NameAr" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="CategoryId" class="form-label"></label>
+                <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select"></select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Slug" class="form-label"></label>
+                <input asp-for="Slug" class="form-control" dir="ltr" placeholder="leave empty to create it from the name" />
+                <span asp-validation-for="Slug" class="text-danger"></span>
+            </div>
+            <div class="mb-3 full">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="mb-3 full">
+                <label asp-for="DescriptionAr" class="form-label"></label>
+                <textarea asp-for="DescriptionAr" class="form-control" rows="3" dir="rtl"></textarea>
+                <span asp-validation-for="DescriptionAr" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="checks">
+            <div class="form-check"><input asp-for="IsActive" class="form-check-input" /><label asp-for="IsActive" class="form-check-label">Visible in the shop</label></div>
+            <div class="form-check"><input asp-for="IsFeatured" class="form-check-input" /><label asp-for="IsFeatured" class="form-check-label">Featured (shown first)</label></div>
+        </div>
+    </section>
+
+    <section class="admin-card">
+        <h2>Sizes, prices and stock</h2>
+        <p class="hint">Prices are in AED <strong>without VAT</strong>. Leave the empty rows empty. A size can't be deleted, only switched off with <em>Active</em>.</p>
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead><tr><th>Size</th><th>SKU</th><th>Price (AED)</th><th>Stock</th><th>Active</th></tr></thead>
+                <tbody>
+                    @for (var i = 0; i < Model.Variants.Count; i++)
+                    {
+                        <tr>
+                            <td>
+                                <input type="hidden" asp-for="Variants[i].Id" />
+                                <input asp-for="Variants[i].Size" class="form-control" placeholder="1kg" />
+                                <span asp-validation-for="Variants[i].Size" class="text-danger"></span>
+                            </td>
+                            <td>
+                                <input asp-for="Variants[i].Sku" class="form-control" dir="ltr" placeholder="PF-NAME-1KG" />
+                                <span asp-validation-for="Variants[i].Sku" class="text-danger"></span>
+                            </td>
+                            <td>
+                                <input asp-for="Variants[i].Price" type="number" step="0.01" min="0" class="form-control" dir="ltr" />
+                                <span asp-validation-for="Variants[i].Price" class="text-danger"></span>
+                            </td>
+                            <td>
+                                <input asp-for="Variants[i].Stock" type="number" step="1" min="0" class="form-control" dir="ltr" />
+                                <span asp-validation-for="Variants[i].Stock" class="text-danger"></span>
+                            </td>
+                            <td><input asp-for="Variants[i].IsActive" class="form-check-input" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="admin-card">
+        <h2>Images</h2>
+        @if (Model.ExistingImages.Count > 0)
+        {
+            <div class="image-grid">
+                @for (var i = 0; i < Model.ExistingImages.Count; i++)
+                {
+                    <div class="image-card">
+                        <input type="hidden" asp-for="ExistingImages[i].Id" />
+                        <img src="@Model.ExistingImages[i].Url" alt="" />
+                        <label>
+                            <input type="radio" name="MainImageId" value="@Model.ExistingImages[i].Id"
+                                   checked="@(Model.MainImageId == Model.ExistingImages[i].Id)" /> Main image
+                        </label>
+                        <label>
+                            <input type="checkbox" name="ExistingImages[@i].Remove" value="true"
+                                   checked="@Model.ExistingImages[i].Remove" /> Remove
+                        </label>
+                    </div>
+                }
+            </div>
+        }
+        <div class="mb-2">
+            <label for="NewImages" class="form-label">Upload new images</label>
+            <input type="file" id="NewImages" name="NewImages" class="form-control" multiple accept="image/jpeg,image/png,image/webp" />
+            <span asp-validation-for="NewImages" class="text-danger"></span>
+            <div class="hint">JPG, PNG or WebP, up to 5 MB each, up to 6 at a time. Square photos look best.</div>
+        </div>
+    </section>
+
+    <section class="admin-card">
+        <h2>Nutrition (per serving)</h2>
+        <div class="form-grid-3">
+            <div class="mb-3"><label asp-for="ProteinPerServing" class="form-label">Protein (g)</label><input asp-for="ProteinPerServing" class="form-control" /><span asp-validation-for="ProteinPerServing" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="Calories" class="form-label"></label><input asp-for="Calories" class="form-control" /><span asp-validation-for="Calories" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="CarbsGrams" class="form-label">Carbs (g)</label><input asp-for="CarbsGrams" class="form-control" /><span asp-validation-for="CarbsGrams" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="FatGrams" class="form-label">Fat (g)</label><input asp-for="FatGrams" type="number" step="0.1" class="form-control" /><span asp-validation-for="FatGrams" class="text-danger"></span></div>
+        </div>
+    </section>
+
+    <section class="admin-card">
+        <h2>Ingredients, allergens and dietary tags</h2>
+        <div class="mb-3">
+            <label asp-for="Ingredients" class="form-label"></label>
+            <textarea asp-for="Ingredients" class="form-control" rows="2"></textarea>
+        </div>
+        <div class="mb-3">
+            <label asp-for="AllergenInfo" class="form-label"></label>
+            <input asp-for="AllergenInfo" class="form-control" placeholder="Contains: Milk" />
+        </div>
+        <div class="checks">
+            <div class="form-check"><input asp-for="IsVegetarian" class="form-check-input" /><label asp-for="IsVegetarian" class="form-check-label">Vegetarian</label></div>
+            <div class="form-check"><input asp-for="IsVegan" class="form-check-input" /><label asp-for="IsVegan" class="form-check-label">Vegan</label></div>
+            <div class="form-check"><input asp-for="IsGlutenFree" class="form-check-input" /><label asp-for="IsGlutenFree" class="form-check-label">Gluten-free</label></div>
+        </div>
+        <p class="hint">Customers rely on these tags. Only tick them after checking with your supplier.</p>
+        <div class="mb-3">
+            <label asp-for="DietaryNote" class="form-label"></label>
+            <textarea asp-for="DietaryNote" class="form-control" rows="2"></textarea>
+        </div>
+    </section>
+
+    <section class="admin-card">
+        <h2>How to use, serving ideas and storage</h2>
+        <div class="form-grid">
+            <div class="mb-3"><label asp-for="HowToUse" class="form-label">How to use (English)</label><textarea asp-for="HowToUse" class="form-control" rows="2"></textarea></div>
+            <div class="mb-3"><label asp-for="HowToUseAr" class="form-label">How to use (Arabic)</label><textarea asp-for="HowToUseAr" class="form-control" rows="2" dir="rtl"></textarea></div>
+            <div class="mb-3"><label asp-for="BestServedIn" class="form-label">Best served in (English)</label><textarea asp-for="BestServedIn" class="form-control" rows="2"></textarea></div>
+            <div class="mb-3"><label asp-for="BestServedInAr" class="form-label">Best served in (Arabic)</label><textarea asp-for="BestServedInAr" class="form-control" rows="2" dir="rtl"></textarea></div>
+            <div class="mb-3 full"><label asp-for="StorageTips" class="form-label"></label><textarea asp-for="StorageTips" class="form-control" rows="2"></textarea></div>
+            <div class="mb-3 full"><label asp-for="Notes" class="form-label">Short tagline</label><input asp-for="Notes" class="form-control" /></div>
+        </div>
+    </section>
+
+    <div class="admin-toolbar">
+        <button type="submit" class="btn-pf">Save product</button>
+        <a class="btn-pf btn-pf-outline" href="~/Admin/Products">Back to products</a>
+    </div>
+</form>
+
+@if (!isNew)
+{
+    <section class="admin-card">
+        <h2>Danger zone</h2>
+        <p class="hint">If this product is in any past order it can't be deleted, so it is hidden from the shop instead.</p>
+        <form method="post" action="~/Admin/Products/Delete/@Model.Id"
+              onsubmit="return confirm('Delete this product? This cannot be undone.');">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn-pf btn-danger-pf">Delete product</button>
+        </form>
+    </section>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

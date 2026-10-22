@@ -1,0 +1,301 @@
+﻿@model CheckoutPageViewModel
+@using System.Globalization
+@using Microsoft.Extensions.Options
+@inject IOptions<StoreSettings> Store
+@{
+    ViewData["Title"] = T["Checkout"].Value;
+    var form = Model.Form;
+    var cart = Model.Cart;
+    var totals = Model.Totals;
+    var inv = CultureInfo.InvariantCulture;
+    var vatPercent = (Store.Value.VatRate * 100m).ToString("0.##", inv);
+    var loginUrl = Url.Action("Login", "Account", new { returnUrl = "/Checkout" });
+    var registerUrl = Url.Action("Register", "Account");
+    var isCard = form.PaymentMethod == "Card";
+
+    // Visitors who are not logged in first choose: log in, or continue as a guest
+    var showChoice = !Model.IsLoggedIn
+                     && Context.Request.Method == "GET"
+                     && Context.Request.Query["guest"] != "1";
+}
+
+@if (showChoice)
+{
+    <div class="container-pf checkout">
+        <h1 class="page-title">@T["Checkout"]</h1>
+
+        <div class="choice-grid">
+            <section class="choice-card">
+                <h2>@T["I have an account"]</h2>
+                <p>@T["Log in to use your saved details and see your orders and tracking."]</p>
+                <a class="btn-pf btn-pf-block" href="@loginUrl">@T["Log in"]</a>
+                <a class="btn-pf btn-pf-outline btn-pf-block mt-2" href="@registerUrl">@T["Create an account"]</a>
+            </section>
+
+            <section class="choice-card">
+                <h2>@T["Continue as a guest"]</h2>
+                <p>@T["No account needed. We will email you your order confirmation and every update."]</p>
+                <a class="btn-pf btn-pf-block" href="~/Checkout?guest=1">@T["Continue as a guest"]</a>
+            </section>
+        </div>
+    </div>
+}
+else
+{
+    <div class="container-pf checkout">
+        <h1 class="page-title">@T["Checkout"]</h1>
+
+        @if (!string.IsNullOrEmpty(Model.Error))
+        {
+            <div class="alert alert-danger" role="alert">@Model.Error</div>
+        }
+
+        @if (TempData["OfferMessage"] is string offerMsg)
+        {
+            <div class="alert @((TempData["OfferError"] as string) == "1" ? "alert-danger" : "alert-success")" role="status">@offerMsg</div>
+        }
+
+        @if (cart.Offers.Count > 0 && string.IsNullOrEmpty(cart.DiscountCode))
+        {
+            <section class="offers-box">
+                <h2>@T["Available offers"]</h2>
+                @foreach (var offer in cart.Offers)
+                {
+                    <form asp-controller="Cart" asp-action="ApplyOffer" method="post" class="offer-row">
+                        <input type="hidden" name="code" value="@offer.Code" />
+                        <div>
+                            <strong dir="ltr">@offer.Code</strong> · @T["{0}% off", offer.PercentOff]
+                            @if (offer.FirstOrderOnly)
+                            {
+                                <div class="offer-note">@T["First order only"]</div>
+                            }
+                        </div>
+                        <button type="submit" class="btn-pf btn-sm-offer">@T["Apply"]</button>
+                    </form>
+                }
+                <p class="offer-note">@T["Apply an offer before you fill in the form below."]</p>
+            </section>
+        }
+
+        <form asp-controller="Checkout" asp-action="Index" method="post" id="checkoutForm" class="checkout-layout"
+              data-vat-rate="@Store.Value.VatRate.ToString(inv)"
+              data-subtotal="@cart.Subtotal.ToString(inv)"
+              data-discount="@cart.DiscountAmount.ToString(inv)"
+              data-standard="@Store.Value.StandardShipping.ToString(inv)"
+              data-label-pay="@T["Pay now"]" data-label-cod="@T["Place order"]">
+
+            <!-- ================= Left: the form ================= -->
+            <div class="checkout-main">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- Contact -->
+                <section class="checkout-section">
+                    <div class="section-head">
+                        <h2>@T["Contact information"]</h2>
+                        @if (!Model.IsLoggedIn)
+                        {
+                            <span class="text-muted-pf">@T["Already have an account?"] <a href="@loginUrl">@T["Log in"]</a></span>
+                        }
+                    </div>
+
+                    @if (!Model.IsLoggedIn)
+                    {
+                        <p class="guest-note">@T["Guest order: we will email you your confirmation and every update (shipped, on the way, delivered)."]</p>
+                    }
+
+                    <div class="mb-3">
+                        <label asp-for="Form.Email" class="form-label"></label>
+                        <input asp-for="Form.Email" class="form-control" autocomplete="email" />
+                        <span asp-validation-for="Form.Email" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Form.Phone" class="form-label"></label>
+                        <input asp-for="Form.Phone" class="form-control" autocomplete="tel" />
+                        <span asp-validation-for="Form.Phone" class="text-danger"></span>
+                    </div>
+                </section>
+
+                <!-- Delivery -->
+                <section class="checkout-section">
+                    <h2>@T["Delivery"]</h2>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="countryBox">@T["Country"]</label>
+                        <input id="countryBox" class="form-control" value="@T["United Arab Emirates"]" disabled />
+                    </div>
+
+                    <div class="row-2">
+                        <div class="mb-3">
+                            <label asp-for="Form.FirstName" class="form-label"></label>
+                            <input asp-for="Form.FirstName" class="form-control" autocomplete="given-name" />
+                            <span asp-validation-for="Form.FirstName" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Form.LastName" class="form-label"></label>
+                            <input asp-for="Form.LastName" class="form-control" autocomplete="family-name" />
+                            <span asp-validation-for="Form.LastName" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Form.Address" class="form-label"></label>
+                        <input asp-for="Form.Address" class="form-control" autocomplete="address-line1" />
+                        <span asp-validation-for="Form.Address" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Form.Apartment" class="form-label"></label>
+                        <input asp-for="Form.Apartment" class="form-control" autocomplete="address-line2" />
+                        <span asp-validation-for="Form.Apartment" class="text-danger"></span>
+                    </div>
+
+                    <div class="row-2">
+                        <div class="mb-3">
+                            <label asp-for="Form.City" class="form-label"></label>
+                            <input asp-for="Form.City" class="form-control" autocomplete="address-level2" />
+                            <span asp-validation-for="Form.City" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Form.Emirate" class="form-label"></label>
+                            <select asp-for="Form.Emirate" class="form-select">
+                                <option value="">@T["Select emirate"]</option>
+                                @foreach (var region in ShippingRegions.All)
+                                {
+                                    <option value="@region.Key"
+                                            data-shipping="@ShippingRegions.Cost(region, Store.Value).ToString(inv)">@Lang.Pick(region.English, region.Arabic)</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Form.Emirate" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <p class="filter-hint">@T["Delivery cost depends on your emirate."]</p>
+
+                    @if (Model.IsLoggedIn)
+                    {
+                        <div class="form-check">
+                            <input asp-for="Form.SaveInfo" class="form-check-input" />
+                            <label asp-for="Form.SaveInfo" class="form-check-label">@T["Save this information for next time"]</label>
+                        </div>
+                    }
+                </section>
+
+                <!-- Payment method -->
+                <section class="checkout-section">
+                    <h2>@T["Payment method"]</h2>
+
+                    <label class="pay-option @(Model.CardAvailable ? "" : "disabled")">
+                        <input type="radio" name="Form.PaymentMethod" value="Card"
+                               checked="@(isCard && Model.CardAvailable)" disabled="@(!Model.CardAvailable)" />
+                        <span>
+                            <strong>@T["Credit / debit card"]</strong>
+                            <small>@(Model.CardAvailable
+                                ? T["Visa and Mastercard. You enter your card details securely on the next step."]
+                                : T["Card payments are not available right now."])</small>
+                        </span>
+                    </label>
+
+                    <label class="pay-option">
+                        <input type="radio" name="Form.PaymentMethod" value="Cod"
+                               checked="@(!isCard || !Model.CardAvailable)" />
+                        <span>
+                            <strong>@T["Cash on delivery"]</strong>
+                            <small>@T["Pay in cash when your order arrives."]</small>
+                        </span>
+                    </label>
+                    <span asp-validation-for="Form.PaymentMethod" class="text-danger"></span>
+                </section>
+
+                <!-- Billing address -->
+                <section class="checkout-section">
+                    <h2>@T["Billing address"]</h2>
+
+                    <label class="pay-option">
+                        <input type="radio" name="Form.BillingOption" value="same" checked="@(form.BillingOption != "different")" />
+                        <span><strong>@T["Same as shipping address"]</strong></span>
+                    </label>
+                    <label class="pay-option">
+                        <input type="radio" name="Form.BillingOption" value="different" checked="@(form.BillingOption == "different")" />
+                        <span><strong>@T["Use a different billing address"]</strong></span>
+                    </label>
+
+                    <div id="billingFields" class="billing-fields" hidden="@(form.BillingOption != "different")">
+                        <div class="mb-3">
+                            <label asp-for="Form.BillingAddress" class="form-label"></label>
+                            <input asp-for="Form.BillingAddress" class="form-control" />
+                            <span asp-validation-for="Form.BillingAddress" class="text-danger"></span>
+                        </div>
+                        <div class="row-2">
+                            <div class="mb-3">
+                                <label asp-for="Form.BillingCity" class="form-label"></label>
+                                <input asp-for="Form.BillingCity" class="form-control" />
+                                <span asp-validation-for="Form.BillingCity" class="text-danger"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="Form.BillingEmirate" class="form-label"></label>
+                                <select asp-for="Form.BillingEmirate" class="form-select">
+                                    <option value="">@T["Select emirate"]</option>
+                                    @foreach (var region in ShippingRegions.All)
+                                    {
+                                        <option value="@region.Key">@Lang.Pick(region.English, region.Arabic)</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="Form.BillingEmirate" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <button type="submit" id="payBtn" class="btn-pf btn-pf-block btn-lg-pf">
+                    @(isCard && Model.CardAvailable ? T["Pay now"] : T["Place order"])
+                    · <span id="payBtnAmount" dir="ltr">@Money.Format(totals.Total)</span>
+                </button>
+
+                <p class="terms-note">
+                    @T["By placing your order you agree to our"]
+                    <a href="~/Policies/Terms">@T["Terms of service"]</a> @T["and"]
+                    <a href="~/Policies/Refund">@T["Refund policy"]</a>.
+                </p>
+            </div>
+
+            <!-- ================= Right: order summary ================= -->
+            <aside class="checkout-summary">
+                <div class="summary-box">
+                    <h2 class="summary-title">@T["Order summary"]</h2>
+
+                    <ul class="summary-lines">
+                        @foreach (var line in cart.Lines)
+                        {
+                            <li>
+                                <span class="summary-item">
+                                    <img src="@line.ImageUrl" alt="" />
+                                    <span>@Lang.Pick(line.Name, line.NameAr) · @line.Size <span class="text-muted-pf" dir="ltr">× @line.Quantity</span></span>
+                                </span>
+                                <span dir="ltr">@Money.Format(line.LineTotal)</span>
+                            </li>
+                        }
+                    </ul>
+
+                    <dl class="cart-totals">
+                        <div><dt>@T["Subtotal"]</dt><dd dir="ltr">@Money.Format(totals.Subtotal)</dd></div>
+                        @if (totals.Discount > 0)
+                        {
+                            <div class="discount-row">
+                                <dt>@T["Discount"]@(string.IsNullOrEmpty(cart.DiscountCode) ? "" : " (" + cart.DiscountCode + ")")</dt>
+                                <dd dir="ltr">−@Money.Format(totals.Discount)</dd>
+                            </div>
+                        }
+                        <div><dt>@T["Shipping"]</dt><dd dir="ltr" id="sumShipping">@Money.Format(totals.Shipping)</dd></div>
+                        <div><dt>@T["VAT ({0}%)", vatPercent]</dt><dd dir="ltr" id="sumVat">@Money.Format(totals.Vat)</dd></div>
+                        <div class="cart-total-row"><dt>@T["Total"]</dt><dd dir="ltr" id="sumTotal">@Money.Format(totals.Total)</dd></div>
+                    </dl>
+                </div>
+            </aside>
+        </form>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/checkout.js" asp-append-version="true"></script>
+}

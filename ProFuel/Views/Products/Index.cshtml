@@ -1,0 +1,166 @@
+﻿@model ProductListViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = T["Catalog"].Value;
+    var q = Model.Query;
+    var highest = Money.Format(Model.HighestPrice);
+
+    // Builds a page link that keeps all the current filters
+    Func<int, string> pageUrl = page =>
+    {
+        var parts = new List<string>();
+        if (!string.IsNullOrWhiteSpace(q.Search)) parts.Add("search=" + Uri.EscapeDataString(q.Search));
+        foreach (var c in q.Category) parts.Add("category=" + Uri.EscapeDataString(c));
+        if (q.InStock) parts.Add("inStock=true");
+        if (q.OutOfStock) parts.Add("outOfStock=true");
+        if (q.MinPrice.HasValue) parts.Add("minPrice=" + q.MinPrice.Value.ToString(CultureInfo.InvariantCulture));
+        if (q.MaxPrice.HasValue) parts.Add("maxPrice=" + q.MaxPrice.Value.ToString(CultureInfo.InvariantCulture));
+        if (q.Sort != "featured") parts.Add("sort=" + q.Sort);
+        if (page > 1) parts.Add("page=" + page);
+        return Url.Content("~/Products") + (parts.Count > 0 ? "?" + string.Join("&", parts) : "");
+    };
+
+    var sorts = new[]
+    {
+        (Value: "featured", Label: T["Featured"].Value),
+        (Value: "bestselling", Label: T["Best selling"].Value),
+        (Value: "price-asc", Label: T["Price, low to high"].Value),
+        (Value: "price-desc", Label: T["Price, high to low"].Value)
+    };
+
+    var firstPage = Math.Max(1, Model.Page - 2);
+    var lastPage = Math.Min(Model.TotalPages, Model.Page + 2);
+}
+
+<div class="container-pf catalog">
+    <h1 class="page-title">@T["Catalog"]</h1>
+
+    <form id="filterForm" class="catalog-layout" method="get" action="~/Products"
+          data-count-url="@Url.Content("~/Products/Count")">
+
+        <!-- ===== Filters ===== -->
+        <aside class="filters" id="filters" aria-label="@T["Filters"]">
+            <div class="filter-group">
+                <label class="filter-title" for="searchBox">@T["Search"]</label>
+                <input id="searchBox" type="search" name="search" value="@q.Search" class="form-control"
+                       placeholder="@T["Search protein flavors…"]" autocomplete="off" />
+            </div>
+
+            <div class="filter-group">
+                <p class="filter-title">@T["Type"]</p>
+                @foreach (var c in Model.Categories)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="category" value="@c.Slug" id="cat-@c.Slug"
+                               checked="@q.Category.Contains(c.Slug, StringComparer.OrdinalIgnoreCase)" />
+                        <label class="form-check-label" for="cat-@c.Slug">@Lang.Pick(c.Name, c.NameAr)</label>
+                    </div>
+                }
+            </div>
+
+            <div class="filter-group">
+                <p class="filter-title">@T["Availability"]</p>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="inStock" value="true" id="f-instock" checked="@q.InStock" />
+                    <label class="form-check-label" for="f-instock">@T["In stock"]</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="outOfStock" value="true" id="f-outstock" checked="@q.OutOfStock" />
+                    <label class="form-check-label" for="f-outstock">@T["Out of stock"]</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <p class="filter-title">@T["Price"]</p>
+                <p class="filter-hint">@T["The highest price is {0}", highest]</p>
+                <div class="price-inputs">
+                    <input type="number" name="minPrice" min="0" step="1" class="form-control"
+                           value="@(q.MinPrice?.ToString("0.##", CultureInfo.InvariantCulture))"
+                           placeholder="@T["Min price"]" aria-label="@T["Min price"]" />
+                    <span aria-hidden="true">–</span>
+                    <input type="number" name="maxPrice" min="0" step="1" class="form-control"
+                           value="@(q.MaxPrice?.ToString("0.##", CultureInfo.InvariantCulture))"
+                           placeholder="@T["Max price"]" aria-label="@T["Max price"]" />
+                </div>
+            </div>
+
+            <button type="submit" id="seeItemsBtn" class="btn-pf btn-pf-block"
+                    data-format="@T["See {0} items"]">@T["See {0} items", Model.TotalCount]</button>
+            <a class="clear-link" href="~/Products">@T["Clear all"]</a>
+        </aside>
+
+        <!-- ===== Results ===== -->
+        <section class="catalog-main">
+            <div class="catalog-toolbar">
+                <button type="button" class="btn-pf btn-pf-outline filter-toggle" id="filterToggle"
+                        aria-expanded="false" aria-controls="filters">@T["Filters"]</button>
+
+                <p class="result-count">@T["Products: {0}", Model.TotalCount]</p>
+
+                <div class="view-toggle" role="group" aria-label="@T["Grid view"]">
+                    <button type="button" id="viewGrid" class="view-btn active" aria-pressed="true" aria-label="@T["Grid view"]">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" />
+                            <rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" />
+                        </svg>
+                    </button>
+                    <button type="button" id="viewList" class="view-btn" aria-pressed="false" aria-label="@T["List view"]">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+
+                <label class="sort-box">
+                    <span>@T["Sort by"]</span>
+                    <select name="sort" id="sortSelect" class="form-select">
+                        @foreach (var s in sorts)
+                        {
+                            <option value="@s.Value" selected="@(q.Sort == s.Value)">@s.Label</option>
+                        }
+                    </select>
+                </label>
+            </div>
+
+            @if (Model.Products.Count == 0)
+            {
+                <div class="empty-state">
+                    <p>@T["No products match your filters."]</p>
+                    <a class="btn-pf" href="~/Products">@T["Clear all"]</a>
+                </div>
+            }
+            else
+            {
+                <div class="product-grid" id="productGrid">
+                    @foreach (var prod in Model.Products)
+                    {
+                        <partial name="_ProductCard" model="prod" />
+                    }
+                </div>
+            }
+
+            @if (Model.TotalPages > 1)
+            {
+                <nav class="pagination-pf" aria-label="@T["Pagination"]">
+                    @if (Model.Page > 1)
+                    {
+                        <a class="page-link-pf" rel="prev" href="@pageUrl(Model.Page - 1)">@T["Previous"]</a>
+                    }
+                    @for (var i = firstPage; i <= lastPage; i++)
+                    {
+                        <a class="page-link-pf @(i == Model.Page ? "active" : "")" href="@pageUrl(i)"
+                           aria-current="@(i == Model.Page ? "page" : null)">@i</a>
+                    }
+                    @if (Model.Page < Model.TotalPages)
+                    {
+                        <a class="page-link-pf" rel="next" href="@pageUrl(Model.Page + 1)">@T["Next"]</a>
+                    }
+                </nav>
+            }
+        </section>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/products.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,119 @@
+﻿@using Microsoft.EntityFrameworkCore
+@using Microsoft.Extensions.Options
+@inject ProFuel.Data.ApplicationDbContext Db
+@inject IOptions<StoreSettings> Store
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var threshold = Store.Value.LowStockThreshold;
+
+    // numbers shown next to menu items
+    var unreadMessages = await Db.ContactMessages.CountAsync(m => !m.IsRead);
+    var lowStockCount = await Db.ProductVariants.CountAsync(v => v.IsActive && v.Product!.IsActive && v.StockQuantity <= threshold);
+    var toProcess = await Db.Orders.CountAsync(o => o.Status == OrderStatus.Processing &&
+                        o.Status != OrderStatus.Cancelled &&
+                        (o.PaymentStatus == PaymentStatus.Paid || o.PaymentMethod == PaymentMethod.CashOnDelivery));
+
+    string Active(string name) => controller.Equals(name, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>@ViewData["Title"] – ProFuel Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="admin-body">
+    <div class="admin-shell">
+
+        <aside class="admin-sidebar" id="adminSidebar">
+            <a class="admin-logo" href="~/Admin"><span>PRO</span><span class="fuel">FUEL</span> <small>Admin</small></a>
+
+            <nav class="admin-nav" aria-label="Admin">
+                <a href="~/Admin" class="@(controller == "Admin" ? "active" : "")">Dashboard</a>
+                <a href="~/Admin/Orders" class="@Active("AdminOrders")">
+                    Orders
+                    @if (toProcess > 0)
+                    {
+                        <span class="nav-badge">@toProcess</span>
+                    }
+                </a>
+                <a href="~/Admin/Products" class="@Active("AdminProducts")">
+                    Products
+                    @if (lowStockCount > 0)
+                    {
+                        <span class="nav-badge warn" title="Low stock">@lowStockCount</span>
+                    }
+                </a>
+                <a href="~/Admin/Discounts" class="@Active("AdminDiscounts")">Discount codes</a>
+                <a href="~/Admin/Messages" class="@Active("AdminMessages")">
+                    Messages
+                    @if (unreadMessages > 0)
+                    {
+                        <span class="nav-badge">@unreadMessages</span>
+                    }
+                </a>
+                <a href="~/Admin/Reviews" class="@Active("AdminReviews")">Reviews</a>
+                <a href="~/Admin/Users" class="@Active("AdminUsers")">Users</a>
+            </nav>
+
+            <div class="admin-sidebar-foot">
+                <a href="~/" target="_blank" rel="noopener">View shop ↗</a>
+                      <a href="~/Manage/Password">Change password</a>
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit">Log out</button>
+                </form>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <button type="button" class="admin-menu-btn" id="adminMenuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+                <h1 class="admin-title">@ViewData["Title"]</h1>
+                <span class="admin-user">@User.Identity?.Name</span>
+            </header>
+
+            <main class="admin-content">
+                @if (TempData["AdminSuccess"] is string ok)
+                {
+                    <div class="alert alert-success" role="status">@ok</div>
+                }
+                @if (TempData["AdminWarning"] is string warn)
+                {
+                    <div class="alert alert-warning" role="status">@warn</div>
+                }
+                @if (TempData["AdminError"] is string err)
+                {
+                    <div class="alert alert-danger" role="alert">@err</div>
+                }
+
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+            (function() {
+                var btn = document.getElementById('adminMenuBtn');
+                var sidebar = document.getElementById('adminSidebar');
+                if (btn && sidebar) {
+                    btn.addEventListener('click', function() {
+                        var open = sidebar.classList.toggle('open');
+                        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    });
+                }
+            })();
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,110 @@
+﻿@using Microsoft.Extensions.Options
+@inject IOptions<StoreSettings> Store
+@{
+    var percent = Store.Value.WelcomeDiscountPercent;
+    const string code = "WELCOME15";   // must match the code seeded in the database
+}
+
+<div class="welcome-popup" id="welcomePopup" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" hidden>
+    <div class="welcome-backdrop" data-close></div>
+
+    <div class="welcome-box">
+        <button type="button" class="welcome-close" aria-label="@T["Close"]" data-close>&times;</button>
+
+        <p class="welcome-kicker">@T["Welcome to ProFuel"]</p>
+        <h2 class="welcome-title" id="welcomeTitle">@T["{0}% off your first order", percent]</h2>
+        <p class="welcome-text">@T["Valid on your first order only, one use per customer."]</p>
+
+        <div class="code-box">
+            <span class="code-text" id="welcomeCode">@code</span>
+            <button type="button" class="btn-pf copy-btn" id="copyCodeBtn"
+                    data-copy-label="@T["Copy code"]" data-copied-label="@T["Copied!"]">@T["Copy code"]</button>
+        </div>
+
+        <a class="btn-pf btn-pf-block" href="~/Products">@T["Start shopping"]</a>
+        <button type="button" class="welcome-skip" data-close>@T["No thanks"]</button>
+    </div>
+</div>
+
+<script>
+(function () {
+    var popup = document.getElementById('welcomePopup');
+    if (!popup) return;
+
+    var copyBtn = document.getElementById('copyCodeBtn');
+    var lastFocus = null;
+
+    function markSeen() {
+        document.cookie = 'pf_welcome_seen=1; max-age=31536000; path=/; SameSite=Lax' +
+            (location.protocol === 'https:' ? '; Secure' : '');
+    }
+
+    function openPopup() {
+        lastFocus = document.activeElement;
+        popup.hidden = false;
+        document.body.classList.add('no-scroll');
+        markSeen();                       // first visit only: never show it again
+        if (copyBtn) copyBtn.focus();
+    }
+
+    function closePopup() {
+        popup.hidden = true;
+        document.body.classList.remove('no-scroll');
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    setTimeout(openPopup, 2000);
+
+    popup.addEventListener('click', function (e) {
+        if (e.target.closest('[data-close]')) closePopup();
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (popup.hidden) return;
+        if (e.key === 'Escape') closePopup();
+    });
+
+    // Keep keyboard focus inside the popup while it is open
+    popup.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        var items = popup.querySelectorAll('button, a[href]');
+        if (!items.length) return;
+        var first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    // Copy the code
+    if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+            var code = document.getElementById('welcomeCode').textContent.trim();
+
+            function done() {
+                copyBtn.textContent = copyBtn.getAttribute('data-copied-label');
+                setTimeout(function () {
+                    copyBtn.textContent = copyBtn.getAttribute('data-copy-label');
+                }, 2000);
+            }
+
+            function fallbackCopy() {
+                var ta = document.createElement('textarea');
+                ta.value = code;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (err) { }
+                document.body.removeChild(ta);
+                done();
+            }
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(code).then(done, fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+        });
+    }
+})();
+</script>

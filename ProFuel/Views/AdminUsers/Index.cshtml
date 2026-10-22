@@ -1,0 +1,56 @@
+﻿@model AdminUserListViewModel
+@using System.Globalization
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Users";
+}
+
+<form method="get" action="~/Admin/Users" class="admin-toolbar">
+    <input type="search" name="q" value="@Model.Search" class="form-control" placeholder="Search name or email…" />
+    <button type="submit" class="btn-pf btn-pf-outline btn-sm-pf">Search</button>
+    <a href="~/Admin/Users" class="hint">Clear</a>
+</form>
+
+<section class="admin-card">
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Email confirmed</th><th class="num">Orders</th><th>Joined</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var row in Model.Rows)
+                {
+                    var u = row.User;
+                    <tr>
+                        <td>@(string.IsNullOrWhiteSpace(u.FullName) ? "—" : u.FullName)</td>
+                        <td dir="ltr">@u.Email</td>
+                        <td>@if (row.IsAdmin) {
+                            <span class="pill pill-warn">Admin</span>
+                        } else
+                        {
+
+                            <span class="pill pill-off">Customer</span>
+                        }
+                    </td>
+                    <td>@(u.EmailConfirmed ? "Yes" : "No")</td>
+                    <td class="num">@row.OrderCount</td>
+                    <td dir="ltr">@u.CreatedAt.AddHours(4).ToString("d MMM yyyy", CultureInfo.InvariantCulture)</td>
+                    <td class="actions">
+                        @if (u.Id == Model.CurrentUserId)
+                        {
+                            <span class="hint">This is you</span>
+                        }
+                        else
+                        {
+                            <form method="post" action="~/Admin/Users/ToggleAdmin/@u.Id"
+                                  onsubmit="return confirm('@(row.IsAdmin ? "Remove admin access from this person?" : "Give this person full admin access?")');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn-pf @(row.IsAdmin ? "btn-danger-pf" : "btn-pf-outline") btn-sm-pf">@(row.IsAdmin ? "Remove admin" : "Make admin")</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<partial name="_AdminPager" model="Model.Pager" />
+</section>

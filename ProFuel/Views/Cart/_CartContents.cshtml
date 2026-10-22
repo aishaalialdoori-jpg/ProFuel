@@ -1,0 +1,125 @@
+﻿@model CartViewModel
+
+<div class="cart-contents" data-count="@Model.Count">
+
+    @if (!string.IsNullOrEmpty(Model.Notice))
+    {
+        <div class="cart-notice" role="status">@Model.Notice</div>
+    }
+
+    @if (Model.Lines.Count == 0)
+    {
+        <div class="cart-empty">
+            <p>@T["Your cart is empty."]</p>
+            <button type="button" class="btn-pf" data-cart-close>@T["Continue shopping"]</button>
+        </div>
+    }
+    else
+    {
+        <ul class="cart-lines">
+            @foreach (var line in Model.Lines)
+            {
+                var lineName = Lang.Pick(line.Name, line.NameAr);
+                <li class="cart-line">
+                    <a href="@Url.Content("~/Products/" + line.ProductSlug)" class="cart-line-img">
+                        <img src="@line.ImageUrl" alt="@lineName" />
+                    </a>
+
+                    <div class="cart-line-info">
+                        <a class="cart-line-name" href="@Url.Content("~/Products/" + line.ProductSlug)">@lineName</a>
+                        <span class="cart-line-meta">@line.Size · <span dir="ltr">@Money.Format(line.UnitPrice)</span></span>
+
+                        <div class="cart-line-actions">
+                            <div class="cart-qty" role="group" aria-label="@T["Quantity"]">
+                                <button type="button" data-cart-action="dec" data-variant-id="@line.VariantId"
+                                        data-qty="@line.Quantity" aria-label="@T["Decrease quantity"]">
+                                    −
+                                </button>
+                                <span aria-live="polite" dir="ltr">@line.Quantity</span>
+                                <button type="button" data-cart-action="inc" data-variant-id="@line.VariantId"
+                                        data-qty="@line.Quantity" aria-label="@T["Increase quantity"]"
+                                        disabled="@(line.Quantity >= line.MaxQuantity)">
+                                    +
+                                </button>
+                            </div>
+
+                            <button type="button" class="cart-remove" data-cart-action="remove"
+                                    data-variant-id="@line.VariantId" aria-label="@T["Remove item"]">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="3 6 5 6 21 6" />
+                                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                                    <path d="M10 11v6" />
+                                    <path d="M14 11v6" />
+                                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="cart-line-total" dir="ltr">@Money.Format(line.LineTotal)</div>
+                </li>
+            }
+        </ul>
+
+        <div class="cart-footer">
+
+            @if (!string.IsNullOrEmpty(Model.DiscountCode))
+            {
+                <div class="discount-applied">
+                    <span><strong dir="ltr">@Model.DiscountCode</strong> (−@(Model.DiscountPercent)%)</span>
+                    <button type="button" class="link-btn" data-cart-action="remove-discount">@T["Remove discount"]</button>
+                </div>
+            }
+            else
+            {
+                <form class="discount-form" id="cartDiscountForm" autocomplete="off">
+                    <input type="text" name="code" maxlength="40" placeholder="@T["Discount code"]"
+                           aria-label="@T["Discount code"]" />
+                    <button type="submit" class="btn-pf">@T["Apply"]</button>
+                </form>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.DiscountMessage))
+            {
+                <p class="discount-message @(Model.DiscountError ? "error" : "ok")" role="status">@Model.DiscountMessage</p>
+            }
+
+            @if (Model.Offers.Count > 0 && string.IsNullOrEmpty(Model.DiscountCode))
+            {
+                <div class="offers">
+                    <p class="offers-title">@T["Available offers"]</p>
+                    @foreach (var offer in Model.Offers)
+                    {
+                        <div class="offer-row">
+                            <div>
+                                <strong dir="ltr">@offer.Code</strong> · @T["{0}% off", offer.PercentOff]
+                                @if (offer.FirstOrderOnly)
+                                {
+                                    <div class="offer-note">@T["First order only"]</div>
+                                }
+                                @if (offer.ExpiresAt.HasValue)
+                                {
+                                    <div class="offer-note">@T["Ends"] <span dir="ltr">@offer.ExpiresAt.Value.AddHours(4).AddMinutes(-1).ToString("d MMM yyyy", System.Globalization.CultureInfo.InvariantCulture)</span></div>
+                                }
+                            </div>
+                            <button type="button" class="btn-pf btn-sm-offer" data-cart-action="apply-offer" data-code="@offer.Code">@T["Apply"]</button>
+                        </div>
+                    }
+                </div>
+            }
+
+            <dl class="cart-totals">
+                <div><dt>@T["Subtotal"]</dt><dd dir="ltr">@Money.Format(Model.Subtotal)</dd></div>
+                @if (Model.DiscountAmount > 0)
+                {
+                    <div class="discount-row"><dt>@T["Discount"]</dt><dd dir="ltr">−@Money.Format(Model.DiscountAmount)</dd></div>
+                }
+                <div class="cart-total-row"><dt>@T["Estimated total"]</dt><dd dir="ltr">@Money.Format(Model.EstimatedTotal)</dd></div>
+            </dl>
+
+            <p class="cart-note">@T["Taxes and shipping calculated at checkout."]</p>
+
+            <a class="btn-pf btn-pf-block" href="@Url.Content("~/Checkout")">@T["Checkout"]</a>
+        </div>
+    }
+</div>

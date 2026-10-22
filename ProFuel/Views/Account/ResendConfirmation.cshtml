@@ -1,0 +1,29 @@
+﻿@model ResendConfirmationViewModel
+@{
+    ViewData["Title"] = T["Resend confirmation email"].Value;
+}
+
+<div class="auth-wrap">
+    <div class="auth-card">
+        <h1 class="auth-title">@T["Resend confirmation email"]</h1>
+        <p class="text-muted-pf">@T["Enter your email and we'll send a new confirmation link."]</p>
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <form asp-action="ResendConfirmation" method="post">
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn-pf btn-pf-block">@T["Send link"]</button>
+        </form>
+
+        <p class="auth-switch"><a asp-action="Login">@T["Back to log in"]</a></p>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

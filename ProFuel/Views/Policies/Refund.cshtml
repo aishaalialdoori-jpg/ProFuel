@@ -1,0 +1,36 @@
+﻿@using Microsoft.Extensions.Options
+@inject IOptions<StoreSettings> Store
+@{
+    var s = Store.Value;
+    var d = s.ReturnWindowDays;
+    ViewData["Title"] = T["Refund policy"].Value;
+}
+
+<div class="container-pf policy">
+    <h1 class="page-title">@T["Refund policy"]</h1>
+
+    @if (Lang.IsArabic)
+    {
+        <p class="text-muted-pf">آخر تحديث: أكتوبر 2026</p>
+        <ul>
+            <li><strong>منتجات تالفة أو خاطئة أو ناقصة:</strong> إذا وصلك طلبك تالفًا أو غير مطابق لما طلبته، تواصل معنا خلال @d أيام من التسليم مع رقم الطلب وصورة للمنتج، وسنستبدله أو نعيد لك المبلغ.</li>
+            <li><strong>المنتجات المفتوحة أو المستخدمة:</strong> لأسباب صحية وسلامة غذائية، لا نقبل إرجاع المنتجات المفتوحة أو المستخدمة.</li>
+            <li><strong>إلغاء الطلب:</strong> يمكنك أن تطلب إلغاء طلبك قبل شحنه. بعد الشحن تنطبق قواعد المنتجات التالفة أو الخاطئة أعلاه.</li>
+            <li><strong>طريقة رد المبلغ:</strong> تُردّ مدفوعات البطاقة إلى البطاقة نفسها، ويعتمد وقت ظهور المبلغ على البنك. وفي طلبات الدفع عند الاستلام نتفق معك على طريقة رد المبلغ.</li>
+            <li><strong>رموز الخصم:</strong> إذا استخدمت رمز خصم فإنك تسترد المبلغ الذي دفعته فعليًا.</li>
+            <li><strong>للتواصل:</strong> استخدم <a href="~/Contact">صفحة تواصل معنا</a>@(string.IsNullOrWhiteSpace(s.SupportEmail) ? "" : " أو راسلنا على " + s.SupportEmail).</li>
+        </ul>
+    }
+    else
+    {
+        <p class="text-muted-pf">Last updated: October 2026</p>
+        <ul>
+            <li><strong>Damaged, wrong, or missing items:</strong> if your order arrives damaged or is not what you ordered, contact us within @d days of delivery with your order number and a photo. We will replace the item or refund you.</li>
+            <li><strong>Opened or used products:</strong> for health and food-safety reasons we can't accept returns of opened or used products.</li>
+            <li><strong>Cancelling an order:</strong> you can ask us to cancel an order before it is shipped. After it is shipped, the damaged or wrong item rules above apply.</li>
+            <li><strong>How refunds are paid:</strong> card payments are refunded to the same card, and how long it takes to appear depends on your bank. For cash on delivery orders we will arrange the refund with you.</li>
+            <li><strong>Discount codes:</strong> if you used a discount code, you are refunded the amount you actually paid.</li>
+            <li><strong>To start a refund:</strong> use the <a href="~/Contact">Contact page</a>@(string.IsNullOrWhiteSpace(s.SupportEmail) ? "" : " or email " + s.SupportEmail).</li>
+        </ul>
+    }
+</div>

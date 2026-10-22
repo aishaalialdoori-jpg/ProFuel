@@ -1,0 +1,45 @@
+﻿@model AdminMessageListViewModel
+@using System.Globalization
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Messages";
+}
+
+<section class="admin-card">
+    <p class="hint">@Model.UnreadCount unread. Messages arrive from the contact form (built in Part 10).</p>
+
+    @if (Model.Messages.Count == 0)
+    {
+        <p>No messages yet.</p>
+    }
+    else
+    {
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead><tr><th>From</th><th>Message</th><th>Date</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var m in Model.Messages)
+                    {
+                        <tr class="@(m.IsRead ? "" : "row-unread")">
+                            <td><a href="~/Admin/Messages/@m.Id">@m.Name</a><div class="hint" dir="ltr">@m.Email</div></td>
+                            <td>@(m.Comment.Length > 90 ? m.Comment[..90] + "…" : m.Comment)</td>
+                            <td dir="ltr">@m.CreatedAt.AddHours(4).ToString("d MMM yyyy HH:mm", CultureInfo.InvariantCulture)</td>
+                            <td class="actions">
+                                <a class="btn-pf btn-pf-outline btn-sm-pf" href="~/Admin/Messages/@m.Id">Open</a>
+                                <form method="post" action="~/Admin/Messages/ToggleRead/@m.Id">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn-pf btn-pf-outline btn-sm-pf">@(m.IsRead ? "Mark unread" : "Mark read")</button>
+                                </form>
+                                <form method="post" action="~/Admin/Messages/Delete/@m.Id" onsubmit="return confirm('Delete this message?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn-pf btn-danger-pf btn-sm-pf">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <partial name="_AdminPager" model="Model.Pager" />
+    }
+</section>

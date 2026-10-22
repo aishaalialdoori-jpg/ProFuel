@@ -1,0 +1,38 @@
+﻿@model Product
+@{
+    var variants = Model.Variants.Where(v => v.IsActive).OrderBy(v => v.Price).ToList();
+    var buyable = variants.FirstOrDefault(v => v.StockQuantity > 0);
+    var minPrice = variants.Count > 0 ? variants.Min(v => v.Price) : 0m;
+    var hasMultiplePrices = variants.Select(v => v.Price).Distinct().Count() > 1;
+    var image = Model.Images.OrderBy(i => i.SortOrder).FirstOrDefault()?.ImageUrl ?? "/images/placeholder.svg";
+    var name = Lang.Pick(Model.Name, Model.NameAr);
+    var url = Url.Content("~/Products/" + Model.Slug);
+    var category = Model.Category == null ? "" : Lang.Pick(Model.Category.Name, Model.Category.NameAr);
+}
+
+<article class="product-card">
+    <a class="product-card-img" href="@url">
+        <img src="@image" alt="@name" loading="lazy" />
+        @if (buyable == null)
+        {
+            <span class="badge-soldout">@T["Sold out"]</span>
+        }
+    </a>
+
+    <div class="product-card-body">
+        <p class="product-card-cat">@category</p>
+        <h3 class="product-card-name"><a href="@url">@name</a></h3>
+        <p class="product-card-price">
+            @if (hasMultiplePrices)
+            {
+                <span class="price-from">@T["From"]</span>
+            }
+            <span dir="ltr">@Money.Format(minPrice)</span>
+        </p>
+        <button type="button" class="btn-pf btn-pf-block js-quick-add"
+                data-variant-id="@(buyable?.Id)"
+                disabled="@(buyable == null)">
+            @(buyable == null ? T["Sold out"] : T["Add to cart"])
+        </button>
+    </div>
+</article>

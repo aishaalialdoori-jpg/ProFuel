@@ -1,0 +1,24 @@
+﻿@model MessageViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="auth-wrap">
+    <div class="auth-card text-center">
+        <h1 class="auth-title">@Model.Title</h1>
+        <p>@Model.Text</p>
+
+        @if (!string.IsNullOrEmpty(Model.DevLink))
+        {
+            <div class="alert alert-warning text-start" style="word-break:break-all;">
+                <strong>Development mode:</strong> email sending is not set up yet, so use this link:<br />
+                <a href="@Model.DevLink">@Model.DevLink</a>
+            </div>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.LinkUrl) && !string.IsNullOrEmpty(Model.LinkText))
+        {
+            <a class="btn-pf" href="@Model.LinkUrl">@Model.LinkText</a>
+        }
+    </div>
+</div>

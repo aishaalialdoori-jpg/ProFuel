@@ -1,0 +1,119 @@
+﻿@using Microsoft.Extensions.Options
+@inject IOptions<StoreSettings> Store
+@{
+    var s = Store.Value;
+    ViewData["Title"] = T["Privacy policy"].Value;
+}
+
+<div class="container-pf policy">
+    <h1 class="page-title">@T["Privacy policy"]</h1>
+
+    @if (Lang.IsArabic)
+    {
+        <p class="text-muted-pf">آخر تحديث: أكتوبر 2026</p>
+        <p>توضح هذه السياسة كيف يتعامل موقع @s.CompanyName («نحن») مع بياناتك. باستخدامك الموقع فإنك توافق على هذه السياسة. إذا لم توافق عليها فيرجى عدم استخدام الموقع.</p>
+
+        <h2>المعلومات التي نجمعها</h2>
+        <ul>
+            <li>بيانات الحساب: الاسم والبريد الإلكتروني ورقم الهاتف وكلمة المرور (نخزّنها مشفّرة ولا يمكننا قراءتها).</li>
+            <li>بيانات الطلب: عنوان التوصيل وعنوان الفواتير ورقم الهاتف والمنتجات والمبالغ.</li>
+            <li>الرسائل التي ترسلها عبر «تواصل معنا»، والاشتراك في النشرة البريدية، والتقييمات.</li>
+            <li>إذا سجّلت الدخول عبر جوجل فنستلم اسمك وبريدك الإلكتروني فقط.</li>
+            <li>بيانات تقنية بسيطة تلزم لتشغيل الموقع وحمايته (مثل ملفات تعريف الارتباط والعنوان الرقمي أثناء الطلب).</li>
+        </ul>
+
+        <h2>كيف نستخدمها</h2>
+        <ul>
+            <li>لتجهيز طلباتك وتوصيلها وإرسال رسائل التأكيد والتحديثات والفواتير.</li>
+            <li>للرد على رسائلك، ولحماية الموقع من إساءة الاستخدام والاحتيال.</li>
+            <li>للالتزام بالمتطلبات المحاسبية والضريبية والقانونية.</li>
+        </ul>
+
+        <h2>المدفوعات</h2>
+        <p>تتم معالجة الدفع بالبطاقة لدى شركة Stripe وفق سياساتها هي. <strong>لا نرى بيانات بطاقتك ولا نخزّنها</strong>. عند الدفع عند الاستلام لا نجمع أي بيانات بطاقة.</p>
+
+        <h2>ملفات تعريف الارتباط (الكوكيز)</h2>
+        <ul>
+            <li>اللغة: <span dir="ltr">.AspNetCore.Culture</span></li>
+            <li>سلة التسوق وكود الخصم: <span dir="ltr">pf_cart</span> و<span dir="ltr">pf_discount</span></li>
+            <li>إظهار نافذة الترحيب مرة واحدة: <span dir="ltr">pf_welcome_seen</span></li>
+            <li>تسجيل الدخول والحماية من تزوير الطلبات ورسائل الصفحات: ملفات ضرورية لعمل الموقع.</li>
+            <li>قد تضيف صفحة الدفع ملفات تابعة لـ Stripe لمنع الاحتيال.</li>
+        </ul>
+
+        <h2>مع من نشاركها</h2>
+        <p>لا نبيع بياناتك. نشاركها فقط بالقدر اللازم مع مزودي الخدمة الذين يشغّلون المتجر: معالج الدفع (Stripe) ومزود البريد الإلكتروني ومزود الاستضافة وجوجل عند تسجيل الدخول بها وشركة التوصيل. كما قد نكشف عن بيانات إذا طلبت ذلك جهة مختصة وفق القانون. هذه الجهات لها سياسات خصوصية خاصة بها ولا نتحمل مسؤولية ممارساتها.</p>
+
+        <h2>الروابط الخارجية</h2>
+        <p>قد يحتوي الموقع على روابط لمواقع أخرى (مثل إنستغرام وتيك توك). لا نتحكم في محتواها أو سياساتها ولا نتحمل مسؤوليتها.</p>
+
+        <h2>مدة الاحتفاظ بالبيانات</h2>
+        <p>نحتفظ ببيانات الحساب والطلبات طالما كان ذلك لازمًا لخدمتك وللالتزامات المحاسبية والقانونية، ثم نحذفها أو نجعلها مجهولة الهوية.</p>
+
+        <h2>حقوقك</h2>
+        <p>يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها عبر <a href="~/Contact">صفحة تواصل معنا</a>. يمكنك تغيير كلمة مرورك من قائمة حسابك.</p>
+
+        <h2>الأمان</h2>
+        <p>نستخدم اتصالًا مشفّرًا (HTTPS) ونخزّن كلمات المرور مشفّرة ونتخذ إجراءات معقولة لحماية بياناتك. ومع ذلك لا توجد طريقة نقل أو تخزين آمنة بنسبة 100٪، وبالقدر الذي يسمح به القانون لا نضمن الأمان المطلق ولا نتحمل المسؤولية عن الوصول غير المصرّح به الذي يقع خارج نطاق سيطرتنا المعقولة. أنت مسؤول عن الحفاظ على سرية كلمة مرورك.</p>
+
+        <h2>الأطفال</h2>
+        <p>الموقع غير موجّه لمن هم دون 18 عامًا، ولا نجمع بياناتهم عن علم. إذا علمت أن طفلًا قدّم بياناته فتواصل معنا لحذفها.</p>
+
+        <h2>التغييرات والتواصل</h2>
+        <p>قد نحدّث هذه السياسة من وقت لآخر، والنسخة المنشورة هنا هي المعتمدة. للاستفسار استخدم <a href="~/Contact">صفحة تواصل معنا</a>@(string.IsNullOrWhiteSpace(s.SupportEmail) ? "" : " أو راسلنا على " + s.SupportEmail).</p>
+    }
+    else
+    {
+        <p class="text-muted-pf">Last updated: October 2026</p>
+        <p>This policy explains how the @s.CompanyName website ("we", "us") handles your data. By using the site you agree to this policy. If you do not agree, please do not use the site.</p>
+
+        <h2>What we collect</h2>
+        <ul>
+            <li>Account details: name, email, phone number, and password (stored hashed, so we can't read it).</li>
+            <li>Order details: delivery and billing address, phone number, items, and amounts.</li>
+            <li>Messages you send through the Contact page, newsletter sign-ups, and product reviews.</li>
+            <li>If you log in with Google, we receive only your name and email address.</li>
+            <li>Basic technical data needed to run and protect the site (such as cookies and your network address during a request).</li>
+        </ul>
+
+        <h2>How we use it</h2>
+        <ul>
+            <li>To prepare and deliver your orders and to send confirmations, updates, and invoices.</li>
+            <li>To answer your messages and to protect the site from misuse and fraud.</li>
+            <li>To meet accounting, tax, and legal requirements.</li>
+        </ul>
+
+        <h2>Payments</h2>
+        <p>Card payments are processed by Stripe under Stripe's own policies. <strong>We never see or store your card details.</strong> For cash on delivery we collect no card data at all.</p>
+
+        <h2>Cookies</h2>
+        <ul>
+            <li>Language: <span dir="ltr">.AspNetCore.Culture</span></li>
+            <li>Cart and discount code: <span dir="ltr">pf_cart</span> and <span dir="ltr">pf_discount</span></li>
+            <li>Showing the welcome pop-up once: <span dir="ltr">pf_welcome_seen</span></li>
+            <li>Login, protection against forged requests, and page messages: cookies the site needs to work.</li>
+            <li>The payment page may set cookies from Stripe to prevent fraud.</li>
+        </ul>
+
+        <h2>Who we share it with</h2>
+        <p>We do not sell your data. We share it only as needed with the services that run the shop: our payment processor (Stripe), our email provider, our hosting provider, Google when you use Google login, and the courier. We may also disclose data if a competent authority requires it by law. These third parties have their own privacy policies and we are not responsible for their practices.</p>
+
+        <h2>Links to other sites</h2>
+        <p>The site may link to other sites (for example Instagram and TikTok). We do not control their content or policies and are not responsible for them.</p>
+
+        <h2>How long we keep it</h2>
+        <p>We keep account and order data for as long as needed to serve you and to meet accounting and legal duties. After that we delete it or make it anonymous.</p>
+
+        <h2>Your choices</h2>
+        <p>You can ask to see, correct, or delete your data through the <a href="~/Contact">Contact page</a>. You can change your password from your account menu.</p>
+
+        <h2>Security</h2>
+        <p>We use encrypted connections (HTTPS), store passwords hashed, and take reasonable steps to protect your data. However, no method of transmission or storage is 100% secure. To the extent permitted by law, we do not guarantee absolute security and are not responsible for unauthorised access that is outside our reasonable control. You are responsible for keeping your password secret.</p>
+
+        <h2>Children</h2>
+        <p>The site is not directed at anyone under 18 and we do not knowingly collect their data. If you believe a child has given us data, contact us and we will delete it.</p>
+
+        <h2>Changes and contact</h2>
+        <p>We may update this policy from time to time. The version published here is the one that applies. For questions use the <a href="~/Contact">Contact page</a>@(string.IsNullOrWhiteSpace(s.SupportEmail) ? "" : " or email " + s.SupportEmail).</p>
+    }
+</div>

@@ -1,0 +1,53 @@
+﻿@model AdminReviewListViewModel
+@using System.Globalization
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Reviews";
+}
+
+<section class="admin-card">
+    @if (Model.Rows.Count == 0)
+    {
+        <p>No reviews yet.</p>
+    }
+    else
+    {
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead><tr><th>Product</th><th>Rating</th><th>Review</th><th>By</th><th>Date</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var row in Model.Rows)
+                    {
+                        var r = row.Review;
+                        <tr>
+                            <td><a href="~/Products/@row.ProductSlug" target="_blank" rel="noopener">@row.ProductName</a></td>
+                            <td class="num"><span class="stars" aria-hidden="true">@(new string('★', r.Rating))</span> <span dir="ltr">@r.Rating/5</span></td>
+                            <td style="max-width:320px">@(string.IsNullOrWhiteSpace(r.Comment) ? "—" : r.Comment)</td>
+                            <td>@row.Reviewer</td>
+                            <td dir="ltr">@r.CreatedAt.AddHours(4).ToString("d MMM yyyy", CultureInfo.InvariantCulture)</td>
+                            <td>@if (r.IsApproved) {
+                                <span class="pill pill-on">Visible</span>
+                            } else
+                            {
+
+                                <span class="pill pill-off">Hidden</span>
+                            }
+                        </td>
+                        <td class="actions">
+                            <form method="post" action="~/Admin/Reviews/Toggle/@r.Id">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn-pf btn-pf-outline btn-sm-pf">@(r.IsApproved ? "Hide" : "Show")</button>
+                            </form>
+                            <form method="post" action="~/Admin/Reviews/Delete/@r.Id" onsubmit="return confirm('Delete this review?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn-pf btn-danger-pf btn-sm-pf">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <partial name="_AdminPager" model="Model.Pager" />
+}
+</section>

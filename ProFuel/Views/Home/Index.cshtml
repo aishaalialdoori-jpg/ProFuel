@@ -1,0 +1,101 @@
+﻿@{
+    ViewData["Title"] = T["Home"].Value;
+
+    var marqueeItems = new[]
+    {
+        T["Made in UAE"].Value,
+        T["Quality Ingredients"].Value,
+        T["25g Protein Per Serving"].Value,
+        T["Whey Protein Isolate"].Value,
+        T["Sweet and Savory Flavors"].Value,
+        T["Shake It. Stir It. Bake It."].Value
+    };
+}
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+    <div class="container-pf hero-grid">
+        <div class="hero-copy">
+            <p class="hero-kicker">@T["Made in UAE"]</p>
+            <h1 class="hero-title">@T["Fuel your performance"]</h1>
+            <p class="hero-text">@T["Premium whey protein isolate in sweet and savory flavors, from classic chocolate to creamy carbonara."]</p>
+            <div class="hero-actions">
+                <a href="~/Products" class="btn-pf">@T["Shop Now"]</a>
+                <a href="#story" class="btn-pf btn-pf-outline-light">@T["Our Story"]</a>
+            </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+            <span class="hero-number">25g</span>
+            <span class="hero-number-label">@T["Protein per serving"]</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Scrolling marquee ===== -->
+<section class="marquee" aria-label="@T["Highlights"]">
+    <div class="marquee-track">
+        @for (var copy = 0; copy < 2; copy++)
+        {
+            <div class="marquee-group" aria-hidden="@(copy == 1 ? "true" : null)">
+                @foreach (var item in marqueeItems)
+                {
+                    <span class="marquee-item">@item</span>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<!-- ===== Our Story ===== -->
+<section class="section" id="story">
+    <div class="container-pf story-grid">
+        <div>
+            <h2 class="section-title">@T["Our Story"]</h2>
+            <p class="story-lead">@T["We got tired of protein that only worked in a shaker bottle."]</p>
+            <p>@T["It started with a simple problem every protein powder we tried tasted like dessert and nothing else. Fine after a workout, useless at dinner."]</p>
+            <p>@T["So we built ours on whey protein isolate that has 25g per serving and made it in flavors you'd actually cook with. Sweet ones for shakes, coffee, and oats. Savory ones like cheese, ranch, and carbonara for soups, sauces, and pasta."]</p>
+            <p>@T["We make it here in the UAE, with ingredients we can trace, for people who want protein to be part of a real meal not a separate chore."]</p>
+            <a href="~/Products" class="btn-pf mt-2">@T["Shop Now"]</a>
+        </div>
+
+        <div class="story-stats">
+            <div class="stat">
+                <div class="stat-value">25g</div>
+                <div class="stat-label">@T["Protein per serving"]</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">@T["Sweet and Savory"]</div>
+                <div class="stat-label">@T["Flavors for shakes and cooking"]</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">@T["UAE"]</div>
+                <div class="stat-label">@T["Proudly made here"]</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Newsletter ===== -->
+<section class="section newsletter" id="newsletter">
+    <div class="container-pf">
+        <h2 class="section-title">@T["Join the ProFuel crew"]</h2>
+        <p>@T["Be first to hear about new flavors and offers."]</p>
+
+        <form class="newsletter-form" asp-controller="Newsletter" asp-action="Subscribe" method="post">
+            <input type="email" name="email" required maxlength="200"
+                   placeholder="@T["Your email address"]" aria-label="@T["Your email address"]" autocomplete="email" />
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" class="btn-pf btn-pf-dark">@T["Subscribe"]</button>
+        </form>
+
+        @if (TempData["NewsletterMessage"] is string ok)
+        {
+            <p class="newsletter-msg" role="status">@ok</p>
+        }
+        @if (TempData["NewsletterError"] is string bad)
+        {
+            <p class="newsletter-msg newsletter-error" role="alert">@bad</p>
+        }
+    </div>
+</section>

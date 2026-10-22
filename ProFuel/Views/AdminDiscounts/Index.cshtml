@@ -1,0 +1,60 @@
+﻿@model List<DiscountRow>
+@using System.Globalization
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Discount codes";
+}
+
+<div class="admin-toolbar">
+    <span class="grow hint">Customers type these codes in the cart. "First order only" and "one use per customer" are checked at checkout.</span>
+    <a class="btn-pf" href="~/Admin/Discounts/Create">+ New code</a>
+</div>
+
+<section class="admin-card">
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead><tr><th>Code</th><th class="num">Percent off</th><th>Rules</th><th>Expires</th><th class="num">Used</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var row in Model)
+                {
+                    var c = row.Code;
+                    var expired = c.ExpiresAt.HasValue && c.ExpiresAt.Value < DateTime.UtcNow;
+                    <tr>
+                        <td><a href="~/Admin/Discounts/Edit/@c.Id" dir="ltr"><strong>@c.Code</strong></a></td>
+                        <td class="num">@c.PercentOff%</td>
+                        <td>@(c.FirstOrderOnly ? "First order only" : "Any order")@(c.OneUsePerCustomer ? " · once per customer" : "")@(c.IsPublic ? " · shown to customers" : " · private")</td>
+                        <td dir="ltr">@(c.ExpiresAt.HasValue ? c.ExpiresAt.Value.AddHours(4).AddMinutes(-1).ToString("d MMM yyyy", CultureInfo.InvariantCulture) : "never")</td>
+                        <td class="num">@row.Used</td>
+                        <td>
+                            @if (expired)
+                            {
+                                <span class="pill pill-bad">Expired</span>
+                            }
+                            else if (c.IsActive)
+                            {
+
+                                <span class="pill pill-on">On</span>
+                            }
+                            else
+                            {
+
+                                <span class="pill pill-off">Off</span>
+                            }
+                        </td>
+                        <td class="actions">
+                            <a class="btn-pf btn-pf-outline btn-sm-pf" href="~/Admin/Discounts/Edit/@c.Id">Edit</a>
+                            <form method="post" action="~/Admin/Discounts/Toggle/@c.Id">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn-pf btn-pf-outline btn-sm-pf">@(c.IsActive ? "Turn off" : "Turn on")</button>
+                            </form>
+                            <form method="post" action="~/Admin/Discounts/Delete/@c.Id" onsubmit="return confirm('Delete this code?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn-pf btn-danger-pf btn-sm-pf">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

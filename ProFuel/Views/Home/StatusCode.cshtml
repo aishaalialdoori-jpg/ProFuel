@@ -1,0 +1,18 @@
+﻿@model int
+@{
+    var title = Model == 404 ? T["Page not found"].Value
+              : Model == 429 ? T["Too many requests"].Value
+              : T["Something went wrong"].Value;
+    var text = Model == 404 ? T["The page you are looking for doesn't exist or was moved."].Value
+             : Model == 429 ? T["Please wait a few minutes and try again."].Value
+             : T["Please try again in a moment."].Value;
+    ViewData["Title"] = title;
+}
+
+<div class="container-pf error-page">
+    <p class="error-code" dir="ltr">@Model</p>
+    <h1>@title</h1>
+    <p>@text</p>
+    <a class="btn-pf" href="~/">@T["Back to home"]</a>
+    <a class="btn-pf btn-pf-outline" href="~/Products">@T["Shop Now"]</a>
+</div>

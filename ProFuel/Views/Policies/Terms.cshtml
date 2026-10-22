@@ -1,0 +1,54 @@
+﻿@using Microsoft.Extensions.Options
+@inject IOptions<StoreSettings> Store
+@{
+    var s = Store.Value;
+    var vatPercent = (s.VatRate * 100m).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+    ViewData["Title"] = T["Terms of service"].Value;
+}
+
+<div class="container-pf policy">
+    <h1 class="page-title">@T["Terms of service"]</h1>
+
+    @if (Lang.IsArabic)
+    {
+        <p class="text-muted-pf">آخر تحديث: أكتوبر 2026</p>
+        <ol>
+            <li><strong>القبول:</strong> باستخدامك موقع @s.CompanyName أو بتقديم طلب فإنك توافق على هذه الشروط وعلى <a href="~/Policies/Privacy">سياسة الخصوصية</a>. إذا لم توافق فلا تستخدم الموقع.</li>
+            <li><strong>الأهلية:</strong> يجب أن يكون عمرك 18 عامًا على الأقل، أو أن تستخدم الموقع بموافقة ولي أمرك.</li>
+            <li><strong>الحساب:</strong> أنت مسؤول عن صحة بياناتك وعن سرية كلمة مرورك وعن كل نشاط يتم عبر حسابك.</li>
+            <li><strong>الطلبات:</strong> يُعدّ طلبك مقبولًا عند وصول رسالة التأكيد إليك. يحق لنا رفض أي طلب أو إلغاؤه في حال نفاد المخزون أو وجود خطأ ظاهر في السعر أو الاشتباه في إساءة الاستخدام، وسنعيد لك أي مبلغ دفعته.</li>
+            <li><strong>الأسعار والدفع:</strong> الأسعار بالدرهم الإماراتي وتُعرض بدون ضريبة القيمة المضافة، وتُضاف الضريبة (@vatPercent%) ورسوم التوصيل عند إتمام الطلب. نقبل الدفع بالبطاقة (Visa وMastercard) والدفع عند الاستلام.</li>
+            <li><strong>التوصيل والاسترجاع:</strong> تنطبق <a href="~/Policies/Shipping">سياسة الشحن</a> و<a href="~/Policies/Refund">سياسة الاسترجاع</a>. مواعيد التسليم تقديرية وليست مضمونة.</li>
+            <li><strong>معلومات المنتجات والحساسية والصحة:</strong> يجب عليك قراءة الملصق والمكونات ومسببات الحساسية على صفحة كل منتج قبل الشراء والاستخدام. منتجاتنا تحتوي على مكونات من الحليب وبعضها يحتوي على البيض، وقد تتأثر بعض المنتجات بمكونات مصنّعة في بيئة تحتوي على مسببات حساسية أخرى. المعلومات الواردة في الموقع عامة ولا تُعدّ نصيحة طبية أو غذائية. استشر طبيبك أو مختصًا قبل الاستخدام إذا كنت حاملًا أو مرضعًا أو لديك حالة صحية أو حساسية أو تتناول أدوية. استخدم المنتجات وفق التعليمات وأبعدها عن متناول الأطفال. استخدامك للمنتجات على مسؤوليتك.</li>
+            <li><strong>الاستخدام المحظور:</strong> يُمنع استخدام الموقع بشكل غير قانوني أو لإلحاق الضرر به أو اختراقه أو إساءة استخدام رموز الخصم أو الحصول على بيانات غيرك.</li>
+            <li><strong>الملكية الفكرية:</strong> الاسم والشعار والتصاميم والنصوص والصور في الموقع محفوظة ولا يجوز استخدامها دون إذن.</li>
+            <li><strong>الخدمات الخارجية:</strong> يعتمد الموقع على خدمات جهات خارجية (الدفع والبريد والاستضافة وتسجيل الدخول). لا نتحمل مسؤولية انقطاعها أو أخطائها أو سياساتها.</li>
+            <li><strong>إخلاء المسؤولية عن الضمانات:</strong> يُقدَّم الموقع والمحتوى «كما هو» و«حسب التوفر» دون أي ضمانات صريحة أو ضمنية بالقدر الذي يسمح به القانون، ولا نضمن أن الموقع سيعمل دون انقطاع أو أخطاء.</li>
+            <li><strong>حدود المسؤولية:</strong> بالقدر الذي يسمح به القانون، لا نتحمل المسؤولية عن أي أضرار غير مباشرة أو تبعية أو خسارة أرباح أو بيانات ناتجة عن استخدام الموقع أو المنتجات، وتقتصر مسؤوليتنا الإجمالية عن أي مطالبة على المبلغ الذي دفعته مقابل الطلب المعني. لا تستثني هذه الشروط أي مسؤولية لا يجوز استثناؤها قانونًا ولا تؤثر على حقوقك الإلزامية كمستهلك.</li>
+            <li><strong>التعويض:</strong> توافق على تعويضنا عن أي مطالبات أو خسائر تنتج عن مخالفتك لهذه الشروط أو إساءة استخدامك للموقع أو المنتجات.</li>
+            <li><strong>القانون الواجب التطبيق:</strong> تخضع هذه الشروط لقوانين دولة الإمارات العربية المتحدة، وتختص محاكمها بأي نزاع، دون الإخلال بحقوقك الإلزامية.</li>
+            <li><strong>التغييرات والتواصل:</strong> قد نعدّل هذه الشروط من وقت لآخر، والنسخة المنشورة هنا هي المعتمدة. للاستفسار استخدم <a href="~/Contact">صفحة تواصل معنا</a>.</li>
+        </ol>
+    }
+    else
+    {
+        <p class="text-muted-pf">Last updated: October 2026</p>
+        <ol>
+            <li><strong>Acceptance:</strong> by using the @s.CompanyName website or placing an order you agree to these terms and to our <a href="~/Policies/Privacy">Privacy policy</a>. If you do not agree, do not use the site.</li>
+            <li><strong>Eligibility:</strong> you must be at least 18, or use the site with a parent's or guardian's permission.</li>
+            <li><strong>Your account:</strong> you are responsible for giving correct details, for keeping your password secret, and for everything done through your account.</li>
+            <li><strong>Orders:</strong> your order is accepted when you receive our confirmation. We may refuse or cancel an order if an item is out of stock, the price shown is an obvious mistake, or we suspect misuse, and we will refund anything you paid.</li>
+            <li><strong>Prices and payment:</strong> prices are in UAE dirhams (AED) and are shown without VAT. VAT (@vatPercent%) and the delivery fee are added at checkout. We accept card payments (Visa and Mastercard) and cash on delivery.</li>
+            <li><strong>Delivery and returns:</strong> our <a href="~/Policies/Shipping">Shipping policy</a> and <a href="~/Policies/Refund">Refund policy</a> apply. Delivery times are estimates, not guarantees.</li>
+            <li><strong>Product, allergen, and health information:</strong> you must read the label, ingredients, and allergen information on each product page before you buy and use the product. Our products contain milk and some contain egg, and they may be made where other allergens are present. The information on this site is general and is not medical or nutritional advice. Ask your doctor or a qualified professional before use if you are pregnant or breastfeeding, have a health condition or allergy, or take medication. Use products as directed and keep them out of reach of children. You use the products at your own risk.</li>
+            <li><strong>Prohibited use:</strong> you must not use the site unlawfully, try to damage or break into it, misuse discount codes, or collect other people's data.</li>
+            <li><strong>Intellectual property:</strong> the name, logo, designs, text, and images on this site are protected and may not be used without permission.</li>
+            <li><strong>Third-party services:</strong> the site relies on third parties (payment, email, hosting, login). We are not responsible for their outages, errors, or policies.</li>
+            <li><strong>No warranties:</strong> to the extent the law allows, the site and its content are provided "as is" and "as available" without any express or implied warranties, and we do not promise the site will always work without interruption or errors.</li>
+            <li><strong>Limit of liability:</strong> to the extent the law allows, we are not liable for any indirect or consequential loss, or loss of profit or data, arising from your use of the site or products, and our total liability for any claim is limited to the amount you paid for the order concerned. Nothing in these terms excludes liability that cannot be excluded by law or affects your mandatory consumer rights.</li>
+            <li><strong>Indemnity:</strong> you agree to compensate us for claims or losses caused by your breach of these terms or your misuse of the site or products.</li>
+            <li><strong>Governing law:</strong> these terms are governed by the laws of the United Arab Emirates and its courts have jurisdiction over any dispute, without affecting your mandatory rights.</li>
+            <li><strong>Changes and contact:</strong> we may update these terms from time to time. The version published here is the one that applies. For questions use the <a href="~/Contact">Contact page</a>.</li>
+        </ol>
+    }
+</div>

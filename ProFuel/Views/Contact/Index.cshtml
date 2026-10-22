@@ -1,0 +1,71 @@
+﻿@model ContactForm
+@using Microsoft.Extensions.Options
+@inject IOptions<StoreSettings> Store
+@{
+    ViewData["Title"] = T["Contact"].Value;
+    var s = Store.Value;
+}
+
+<div class="container-pf contact-page">
+    <h1 class="page-title">@T["Contact us"]</h1>
+    <p class="text-muted-pf">@T["Questions about an order or a flavor? Send us a message."]</p>
+
+    <div class="contact-layout">
+        <section class="checkout-section">
+            @if (TempData["ContactSent"] is string sent)
+            {
+                <div class="alert alert-success" role="status">@sent</div>
+            }
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <form asp-controller="Contact" asp-action="Index" method="post">
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" autocomplete="name" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Phone" class="form-label"></label>
+                    <input asp-for="Phone" class="form-control" autocomplete="tel" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Comment" class="form-label"></label>
+                    <textarea asp-for="Comment" class="form-control" rows="6" maxlength="2000"></textarea>
+                    <span asp-validation-for="Comment" class="text-danger"></span>
+                </div>
+
+                <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+                <button type="submit" class="btn-pf">@T["Send message"]</button>
+            </form>
+        </section>
+
+        <aside class="checkout-section contact-info">
+            <h2>@s.CompanyName</h2>
+            @if (!string.IsNullOrWhiteSpace(s.SupportEmail))
+            {
+                <p><strong>@T["Email"]</strong><br /><a href="mailto:@s.SupportEmail" dir="ltr">@s.SupportEmail</a></p>
+            }
+            @if (!string.IsNullOrWhiteSpace(s.CompanyAddress))
+            {
+                <p><strong>@T["Address"]</strong><br />@s.CompanyAddress</p>
+            }
+            <p class="text-muted-pf">@T["Made in UAE"]</p>
+            <p>
+                <a href="~/Policies/Shipping">@T["Shipping policy"]</a><br />
+                <a href="~/Policies/Refund">@T["Refund policy"]</a>
+            </p>
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

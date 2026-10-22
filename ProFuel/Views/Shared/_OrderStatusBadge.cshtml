@@ -1,0 +1,12 @@
+﻿@model OrderStatus
+@{
+    var (css, text) = Model switch
+    {
+        OrderStatus.Shipped => ("status-shipped", T["Shipped"].Value),
+        OrderStatus.OnTheWay => ("status-way", T["On the way"].Value),
+        OrderStatus.Delivered => ("status-delivered", T["Delivered"].Value),
+        OrderStatus.Cancelled => ("status-cancelled", T["Cancelled"].Value),
+        _ => ("status-processing", T["Processing"].Value)
+    };
+}
+<span class="status-badge @css">@text</span>

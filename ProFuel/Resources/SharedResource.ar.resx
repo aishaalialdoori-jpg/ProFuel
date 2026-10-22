@@ -1,0 +1,434 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- ===== Layout ===== -->
+  <data name="Skip to content" xml:space="preserve"><value>تخطَّ إلى المحتوى</value></data>
+  <data name="Made in UAE" xml:space="preserve"><value>صُنع في الإمارات</value></data>
+  <data name="15% off your first order with code" xml:space="preserve"><value>خصم 15% على طلبك الأول باستخدام الرمز</value></data>
+  <data name="Home" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="Catalog" xml:space="preserve"><value>المنتجات</value></data>
+  <data name="Contact" xml:space="preserve"><value>تواصل معنا</value></data>
+  <data name="Menu" xml:space="preserve"><value>القائمة</value></data>
+  <data name="Main menu" xml:space="preserve"><value>القائمة الرئيسية</value></data>
+  <data name="Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="Search protein flavors…" xml:space="preserve"><value>ابحث عن نكهات البروتين…</value></data>
+  <data name="Search products" xml:space="preserve"><value>ابحث في المنتجات</value></data>
+  <data name="Account" xml:space="preserve"><value>الحساب</value></data>
+  <data name="Cart" xml:space="preserve"><value>السلة</value></data>
+  <data name="Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="ProFuel home" xml:space="preserve"><value>بروفيول – الصفحة الرئيسية</value></data>
+  <data name="Footer" xml:space="preserve"><value>التذييل</value></data>
+  <data name="Policies" xml:space="preserve"><value>السياسات</value></data>
+  <data name="Refund policy" xml:space="preserve"><value>سياسة الاسترجاع</value></data>
+  <data name="Shipping policy" xml:space="preserve"><value>سياسة الشحن</value></data>
+  <data name="Privacy policy" xml:space="preserve"><value>سياسة الخصوصية</value></data>
+  <data name="Terms of service" xml:space="preserve"><value>شروط الخدمة</value></data>
+  <data name="All rights reserved." xml:space="preserve"><value>جميع الحقوق محفوظة.</value></data>
+
+  <!-- ===== Test home page (replaced in Part 6) ===== -->
+  <data name="Fuel your performance" xml:space="preserve"><value>زوّد أداءك بالطاقة</value></data>
+  <data name="Theme test page. The real homepage is built in Part 6." xml:space="preserve"><value>صفحة اختبار التصميم. الصفحة الرئيسية الحقيقية تُبنى في الجزء 6.</value></data>
+  <data name="Shop Now" xml:space="preserve"><value>تسوّق الآن</value></data>
+  <data name="Add to cart" xml:space="preserve"><value>أضف إلى السلة</value></data>
+  <data name="Buy it now" xml:space="preserve"><value>اشترِ الآن</value></data>
+  <data name="Sale" xml:space="preserve"><value>تخفيض</value></data>
+
+  <!-- ===== Validation messages ===== -->
+  <data name="The {0} field is required." xml:space="preserve"><value>حقل {0} مطلوب.</value></data>
+  <data name="The field {0} must be a string with a maximum length of {1}." xml:space="preserve"><value>يجب ألا يزيد طول الحقل {0} عن {1} حرفًا.</value></data>
+  <data name="The field {0} must be a string with a minimum length of {2} and a maximum length of {1}." xml:space="preserve"><value>يجب أن يتراوح طول الحقل {0} بين {2} و{1} حرفًا.</value></data>
+  <data name="The {0} field is not a valid e-mail address." xml:space="preserve"><value>حقل {0} ليس بريدًا إلكترونيًا صالحًا.</value></data>
+  <data name="The {0} field is not a valid phone number." xml:space="preserve"><value>حقل {0} ليس رقم هاتف صالحًا.</value></data>
+  <data name="The field {0} must be between {1} and {2}." xml:space="preserve"><value>يجب أن تكون قيمة الحقل {0} بين {1} و{2}.</value></data>
+  <data name="'{0}' and '{1}' do not match." xml:space="preserve"><value>'{0}' و'{1}' غير متطابقين.</value></data>
+
+  <data name="Full name" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Phone (optional)" xml:space="preserve"><value>رقم الهاتف (اختياري)</value></data>
+  <data name="Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Confirm password" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="Remember me" xml:space="preserve"><value>تذكرني</value></data>
+
+  <data name="Log in" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Log out" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Welcome back to ProFuel." xml:space="preserve"><value>أهلًا بعودتك إلى بروفيول.</value></data>
+  <data name="Forgot your password?" xml:space="preserve"><value>نسيت كلمة المرور؟</value></data>
+  <data name="New to ProFuel?" xml:space="preserve"><value>جديد في بروفيول؟</value></data>
+  <data name="Create an account" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Create your account" xml:space="preserve"><value>أنشئ حسابك</value></data>
+  <data name="Create account" xml:space="preserve"><value>إنشاء الحساب</value></data>
+  <data name="Join ProFuel to track your orders and save your details." xml:space="preserve"><value>انضم إلى بروفيول لتتبع طلباتك وحفظ بياناتك.</value></data>
+  <data name="Password must be at least 8 characters with a capital letter, a small letter, and a number." xml:space="preserve"><value>يجب أن تتكون كلمة المرور من 8 أحرف على الأقل وتتضمن حرفًا كبيرًا وحرفًا صغيرًا ورقمًا.</value></data>
+  <data name="Already have an account?" xml:space="preserve"><value>لديك حساب بالفعل؟</value></data>
+  <data name="or" xml:space="preserve"><value>أو</value></data>
+  <data name="Continue with Google" xml:space="preserve"><value>المتابعة عبر جوجل</value></data>
+  <data name="Didn't get the confirmation email?" xml:space="preserve"><value>لم يصلك بريد التأكيد؟</value></data>
+  <data name="Send it again" xml:space="preserve"><value>أرسله مرة أخرى</value></data>
+
+  <data name="Enter your email and we'll send you a link to reset your password." xml:space="preserve"><value>أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.</value></data>
+  <data name="Send reset link" xml:space="preserve"><value>إرسال رابط إعادة التعيين</value></data>
+  <data name="Back to log in" xml:space="preserve"><value>العودة إلى تسجيل الدخول</value></data>
+  <data name="Reset password" xml:space="preserve"><value>إعادة تعيين كلمة المرور</value></data>
+  <data name="Choose a new password for your account." xml:space="preserve"><value>اختر كلمة مرور جديدة لحسابك.</value></data>
+  <data name="Save new password" xml:space="preserve"><value>حفظ كلمة المرور الجديدة</value></data>
+  <data name="Resend confirmation email" xml:space="preserve"><value>إعادة إرسال بريد التأكيد</value></data>
+  <data name="Enter your email and we'll send a new confirmation link." xml:space="preserve"><value>أدخل بريدك الإلكتروني وسنرسل لك رابط تأكيد جديدًا.</value></data>
+  <data name="Send link" xml:space="preserve"><value>إرسال الرابط</value></data>
+
+  <data name="Invalid email or password." xml:space="preserve"><value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value></data>
+  <data name="Your email isn't confirmed yet. Please check your inbox." xml:space="preserve"><value>لم يتم تأكيد بريدك الإلكتروني بعد. يرجى التحقق من صندوق الوارد.</value></data>
+  <data name="Too many failed attempts. Your account is locked for 15 minutes." xml:space="preserve"><value>محاولات فاشلة كثيرة. تم قفل حسابك لمدة 15 دقيقة.</value></data>
+  <data name="Google sign-in failed. Please try again." xml:space="preserve"><value>فشل تسجيل الدخول عبر جوجل. يرجى المحاولة مرة أخرى.</value></data>
+  <data name="Google did not share an email address with us." xml:space="preserve"><value>لم تشارك جوجل عنوان بريد إلكتروني معنا.</value></data>
+
+  <data name="Check your email" xml:space="preserve"><value>تحقق من بريدك الإلكتروني</value></data>
+  <data name="We sent a confirmation link to {0}. Click it to activate your account." xml:space="preserve"><value>أرسلنا رابط تأكيد إلى {0}. اضغط عليه لتفعيل حسابك.</value></data>
+  <data name="Email confirmed" xml:space="preserve"><value>تم تأكيد البريد الإلكتروني</value></data>
+  <data name="Your account is active. You can log in now." xml:space="preserve"><value>حسابك مفعّل. يمكنك تسجيل الدخول الآن.</value></data>
+  <data name="Confirmation failed" xml:space="preserve"><value>فشل التأكيد</value></data>
+  <data name="This confirmation link is invalid or has expired." xml:space="preserve"><value>رابط التأكيد هذا غير صالح أو منتهي الصلاحية.</value></data>
+  <data name="Send a new link" xml:space="preserve"><value>إرسال رابط جديد</value></data>
+  <data name="If that account exists and is not confirmed yet, we sent a new confirmation link." xml:space="preserve"><value>إذا كان هذا الحساب موجودًا ولم يتم تأكيده بعد، فقد أرسلنا رابط تأكيد جديدًا.</value></data>
+  <data name="If an account exists for that email, we sent a link to reset your password." xml:space="preserve"><value>إذا كان هناك حساب مرتبط بهذا البريد، فقد أرسلنا رابطًا لإعادة تعيين كلمة المرور.</value></data>
+  <data name="Password changed" xml:space="preserve"><value>تم تغيير كلمة المرور</value></data>
+  <data name="You can now log in with your new password." xml:space="preserve"><value>يمكنك الآن تسجيل الدخول بكلمة مرورك الجديدة.</value></data>
+  <data name="This reset link is invalid or has expired." xml:space="preserve"><value>رابط إعادة التعيين هذا غير صالح أو منتهي الصلاحية.</value></data>
+  <data name="Access denied" xml:space="preserve"><value>تم رفض الوصول</value></data>
+  <data name="You don't have permission to view this page." xml:space="preserve"><value>ليس لديك صلاحية لعرض هذه الصفحة.</value></data>
+  <data name="Back to home" xml:space="preserve"><value>العودة إلى الرئيسية</value></data>
+
+  <data name="My orders" xml:space="preserve"><value>طلباتي</value></data>
+  <data name="Admin dashboard" xml:space="preserve"><value>لوحة التحكم</value></data>
+
+  <!-- Emails -->
+  <data name="Confirm your email" xml:space="preserve"><value>تأكيد بريدك الإلكتروني</value></data>
+  <data name="Welcome to ProFuel! Please confirm your email address to activate your account." xml:space="preserve"><value>مرحبًا بك في بروفيول! يرجى تأكيد بريدك الإلكتروني لتفعيل حسابك.</value></data>
+  <data name="Confirm email" xml:space="preserve"><value>تأكيد البريد الإلكتروني</value></data>
+  <data name="Confirm your ProFuel email" xml:space="preserve"><value>تأكيد بريدك الإلكتروني في بروفيول</value></data>
+  <data name="Reset your password" xml:space="preserve"><value>إعادة تعيين كلمة المرور</value></data>
+  <data name="We received a request to reset your password. Click the button below to choose a new one. If this was not you, you can ignore this email." xml:space="preserve"><value>تلقينا طلبًا لإعادة تعيين كلمة مرورك. اضغط على الزر أدناه لاختيار كلمة مرور جديدة. إذا لم تكن أنت، يمكنك تجاهل هذا البريد.</value></data>
+  <data name="Reset your ProFuel password" xml:space="preserve"><value>إعادة تعيين كلمة مرور بروفيول</value></data>
+  <data name="If the button doesn't work, copy and paste this link into your browser:" xml:space="preserve"><value>إذا لم يعمل الزر، انسخ هذا الرابط والصقه في المتصفح:</value></data>
+
+  <data name="Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="Welcome to ProFuel" xml:space="preserve"><value>مرحبًا بك في بروفيول</value></data>
+  <data name="{0}% off your first order" xml:space="preserve"><value>خصم {0}% على طلبك الأول</value></data>
+  <data name="Valid on your first order only, one use per customer." xml:space="preserve"><value>صالح للطلب الأول فقط، ومرة واحدة لكل عميل.</value></data>
+  <data name="Copy code" xml:space="preserve"><value>نسخ الرمز</value></data>
+  <data name="Copied!" xml:space="preserve"><value>تم النسخ!</value></data>
+  <data name="Start shopping" xml:space="preserve"><value>ابدأ التسوق</value></data>
+  <data name="No thanks" xml:space="preserve"><value>لا، شكرًا</value></data>
+
+  <data name="Premium whey protein isolate in sweet and savory flavors, from classic chocolate to creamy carbonara." xml:space="preserve"><value>بروتين مصل اللبن المعزول الفاخر بنكهات حلوة ومالحة، من الشوكولاتة الكلاسيكية إلى الكاربونارا الكريمية.</value></data>
+  <data name="Our Story" xml:space="preserve"><value>قصتنا</value></data>
+  <data name="Protein per serving" xml:space="preserve"><value>بروتين في الحصة</value></data>
+  <data name="Highlights" xml:space="preserve"><value>أبرز المزايا</value></data>
+
+  <data name="Quality Ingredients" xml:space="preserve"><value>مكونات عالية الجودة</value></data>
+  <data name="25g Protein Per Serving" xml:space="preserve"><value>25 غ بروتين في الحصة</value></data>
+  <data name="Whey Protein Isolate" xml:space="preserve"><value>بروتين مصل اللبن المعزول</value></data>
+  <data name="Sweet and Savory Flavors" xml:space="preserve"><value>نكهات حلوة ومالحة</value></data>
+  <data name="Shake It. Stir It. Bake It." xml:space="preserve"><value>رجّه. حرّكه. اخبزه.</value></data>
+
+  <data name="We got tired of protein that only worked in a shaker bottle." xml:space="preserve"><value>تعّبنا من بروتين ما ينفع إلا في شيكر.</value></data>
+  <data name="It started with a simple problem every protein powder we tried tasted like dessert and nothing else. Fine after a workout, useless at dinner." xml:space="preserve"><value>البداية كانت من مشكلة بسيطة كل بروتين جربناه طعمه حلويات وبس. زين بعد التمرين، بلا فايدة على العشا.</value></data>
+  <data name="So we built ours on whey protein isolate that has 25g per serving and made it in flavors you'd actually cook with. Sweet ones for shakes, coffee, and oats. Savory ones like cheese, ranch, and carbonara for soups, sauces, and pasta." xml:space="preserve"><value>فبنينا منتجنا على بروتين مصل اللبن المعزول 25 غ في الحصة وبنكهات تنفع فعلاً للطبخ. الحلوة للشيكر والقهوة والشوفان، والمالحة مثل الجبنة والرانش والكاربونارا للشوربات والصلصات والمعكرونة.</value></data>
+  <data name="We make it here in the UAE, with ingredients we can trace, for people who want protein to be part of a real meal not a separate chore." xml:space="preserve"><value>نصنعه هنا في الإمارات بمكونات نعرف مصدرها، لناس يبون البروتين جزء من وجبة حقيقية مو مهمة إضافية.</value></data>
+  <data name="Sweet and Savory" xml:space="preserve"><value>حلو ومالح</value></data>
+  <data name="Flavors for shakes and cooking" xml:space="preserve"><value>نكهات للمشروبات والطبخ</value></data>
+  <data name="UAE" xml:space="preserve"><value>الإمارات</value></data>
+  <data name="Proudly made here" xml:space="preserve"><value>صُنع بفخر هنا</value></data>
+
+  <data name="Join the ProFuel crew" xml:space="preserve"><value>انضم إلى عائلة بروفيول</value></data>
+  <data name="Be first to hear about new flavors and offers." xml:space="preserve"><value>كن أول من يعرف عن النكهات والعروض الجديدة.</value></data>
+  <data name="Your email address" xml:space="preserve"><value>عنوان بريدك الإلكتروني</value></data>
+  <data name="Subscribe" xml:space="preserve"><value>اشترك</value></data>
+  <data name="Thanks for subscribing!" xml:space="preserve"><value>شكرًا لاشتراكك!</value></data>
+  <data name="Please enter a valid email address." xml:space="preserve"><value>يرجى إدخال بريد إلكتروني صالح.</value></data>
+
+  <data name="Sold out" xml:space="preserve"><value>نفدت الكمية</value></data>
+  <data name="From" xml:space="preserve"><value>ابتداءً من</value></data>
+  <data name="Filters" xml:space="preserve"><value>التصفية</value></data>
+  <data name="Type" xml:space="preserve"><value>النوع</value></data>
+  <data name="Availability" xml:space="preserve"><value>التوفر</value></data>
+  <data name="In stock" xml:space="preserve"><value>متوفر</value></data>
+  <data name="Out of stock" xml:space="preserve"><value>غير متوفر</value></data>
+  <data name="Price" xml:space="preserve"><value>السعر</value></data>
+  <data name="The highest price is {0}" xml:space="preserve"><value>أعلى سعر هو {0}</value></data>
+  <data name="Min price" xml:space="preserve"><value>الحد الأدنى</value></data>
+  <data name="Max price" xml:space="preserve"><value>الحد الأقصى</value></data>
+  <data name="See {0} items" xml:space="preserve"><value>عرض المنتجات ({0})</value></data>
+  <data name="Clear all" xml:space="preserve"><value>مسح الكل</value></data>
+  <data name="Sort by" xml:space="preserve"><value>ترتيب حسب</value></data>
+  <data name="Featured" xml:space="preserve"><value>المميزة</value></data>
+  <data name="Best selling" xml:space="preserve"><value>الأكثر مبيعًا</value></data>
+  <data name="Price, low to high" xml:space="preserve"><value>السعر: من الأقل إلى الأعلى</value></data>
+  <data name="Price, high to low" xml:space="preserve"><value>السعر: من الأعلى إلى الأقل</value></data>
+  <data name="Grid view" xml:space="preserve"><value>عرض شبكي</value></data>
+  <data name="List view" xml:space="preserve"><value>عرض قائمة</value></data>
+  <data name="Products: {0}" xml:space="preserve"><value>المنتجات: {0}</value></data>
+  <data name="No products match your filters." xml:space="preserve"><value>لا توجد منتجات تطابق خيارات التصفية.</value></data>
+  <data name="Pagination" xml:space="preserve"><value>التنقل بين الصفحات</value></data>
+  <data name="Previous" xml:space="preserve"><value>السابق</value></data>
+  <data name="Next" xml:space="preserve"><value>التالي</value></data>
+  <data name="Breadcrumb" xml:space="preserve"><value>مسار التنقل</value></data>
+  <data name="Slide {0}" xml:space="preserve"><value>الشريحة {0}</value></data>
+
+  <data name="Flavor" xml:space="preserve"><value>النكهة</value></data>
+  <data name="Size" xml:space="preserve"><value>الحجم</value></data>
+  <data name="Quantity" xml:space="preserve"><value>الكمية</value></data>
+  <data name="Decrease quantity" xml:space="preserve"><value>إنقاص الكمية</value></data>
+  <data name="Increase quantity" xml:space="preserve"><value>زيادة الكمية</value></data>
+  <data name="Only {0} left" xml:space="preserve"><value>متبقي {0} فقط</value></data>
+  <data name="VAT and shipping are calculated at checkout." xml:space="preserve"><value>تُحسب ضريبة القيمة المضافة والشحن عند إتمام الطلب.</value></data>
+  <data name="Vegetarian" xml:space="preserve"><value>مناسب للنباتيين</value></data>
+  <data name="Vegan" xml:space="preserve"><value>نباتي صرف</value></data>
+  <data name="Gluten-free" xml:space="preserve"><value>خالٍ من الغلوتين</value></data>
+
+  <data name="Ingredients" xml:space="preserve"><value>المكونات</value></data>
+  <data name="Allergen info" xml:space="preserve"><value>معلومات مسببات الحساسية</value></data>
+  <data name="Nutrition facts" xml:space="preserve"><value>القيمة الغذائية</value></data>
+  <data name="Per serving" xml:space="preserve"><value>لكل حصة</value></data>
+  <data name="Protein" xml:space="preserve"><value>البروتين</value></data>
+  <data name="Calories" xml:space="preserve"><value>السعرات الحرارية</value></data>
+  <data name="Carbs" xml:space="preserve"><value>الكربوهيدرات</value></data>
+  <data name="Fat" xml:space="preserve"><value>الدهون</value></data>
+  <data name="How to use" xml:space="preserve"><value>طريقة الاستخدام</value></data>
+  <data name="Best ways to serve" xml:space="preserve"><value>أفضل طرق التقديم</value></data>
+  <data name="Storage tips" xml:space="preserve"><value>نصائح التخزين</value></data>
+
+  <data name="Add to wishlist" xml:space="preserve"><value>أضف إلى المفضلة</value></data>
+  <data name="In your wishlist" xml:space="preserve"><value>في المفضلة</value></data>
+  <data name="Added to wishlist" xml:space="preserve"><value>تمت الإضافة إلى المفضلة</value></data>
+  <data name="Removed from wishlist" xml:space="preserve"><value>تمت الإزالة من المفضلة</value></data>
+  <data name="View wishlist" xml:space="preserve"><value>عرض المفضلة</value></data>
+  <data name="My wishlist" xml:space="preserve"><value>المفضلة</value></data>
+  <data name="Your wishlist is empty." xml:space="preserve"><value>قائمة المفضلة فارغة.</value></data>
+  <data name="Remove" xml:space="preserve"><value>إزالة</value></data>
+
+  <data name="Reviews" xml:space="preserve"><value>التقييمات</value></data>
+  <data name="{0} reviews" xml:space="preserve"><value>{0} تقييمات</value></data>
+  <data name="No reviews yet." xml:space="preserve"><value>لا توجد تقييمات بعد.</value></data>
+  <data name="No reviews yet. Be the first to review this product." xml:space="preserve"><value>لا توجد تقييمات بعد. كن أول من يقيّم هذا المنتج.</value></data>
+  <data name="Write a review" xml:space="preserve"><value>اكتب تقييمًا</value></data>
+  <data name="Your rating" xml:space="preserve"><value>تقييمك</value></data>
+  <data name="Your review (optional)" xml:space="preserve"><value>رأيك (اختياري)</value></data>
+  <data name="Submit review" xml:space="preserve"><value>إرسال التقييم</value></data>
+  <data name="Log in to write a review" xml:space="preserve"><value>سجّل الدخول لكتابة تقييم</value></data>
+  <data name="Customer" xml:space="preserve"><value>عميل</value></data>
+  <data name="Thanks! Your review was saved." xml:space="preserve"><value>شكرًا! تم حفظ تقييمك.</value></data>
+  <data name="Please choose a rating from 1 to 5." xml:space="preserve"><value>يرجى اختيار تقييم من 1 إلى 5.</value></data>
+  <data name="You may also like" xml:space="preserve"><value>قد يعجبك أيضًا</value></data>
+    
+  <data name="Your cart" xml:space="preserve"><value>سلتك</value></data>
+  <data name="Your cart is empty." xml:space="preserve"><value>سلتك فارغة.</value></data>
+  <data name="Continue shopping" xml:space="preserve"><value>متابعة التسوق</value></data>
+  <data name="Remove item" xml:space="preserve"><value>حذف المنتج</value></data>
+  <data name="Discount code" xml:space="preserve"><value>رمز الخصم</value></data>
+  <data name="Apply" xml:space="preserve"><value>تطبيق</value></data>
+  <data name="Remove discount" xml:space="preserve"><value>إزالة الخصم</value></data>
+  <data name="Subtotal" xml:space="preserve"><value>المجموع الفرعي</value></data>
+  <data name="Discount" xml:space="preserve"><value>الخصم</value></data>
+  <data name="Estimated total" xml:space="preserve"><value>الإجمالي التقديري</value></data>
+  <data name="Taxes and shipping calculated at checkout." xml:space="preserve"><value>تُحسب الضرائب والشحن عند إتمام الطلب.</value></data>
+  <data name="Checkout" xml:space="preserve"><value>إتمام الطلب</value></data>
+
+  <data name="Discount applied." xml:space="preserve"><value>تم تطبيق الخصم.</value></data>
+  <data name="Discount applied. We'll verify it again at checkout." xml:space="preserve"><value>تم تطبيق الخصم. سنتحقق منه مجددًا عند إتمام الطلب.</value></data>
+  <data name="Enter a discount code." xml:space="preserve"><value>أدخل رمز الخصم.</value></data>
+  <data name="That code isn't valid." xml:space="preserve"><value>هذا الرمز غير صالح.</value></data>
+  <data name="This code has expired." xml:space="preserve"><value>انتهت صلاحية هذا الرمز.</value></data>
+  <data name="This code is valid on your first order only." xml:space="preserve"><value>هذا الرمز صالح للطلب الأول فقط.</value></data>
+  <data name="You have already used this code." xml:space="preserve"><value>لقد استخدمت هذا الرمز من قبل.</value></data>
+
+  <data name="This product is no longer available." xml:space="preserve"><value>هذا المنتج لم يعد متوفرًا.</value></data>
+  <data name="Sorry, this item is sold out." xml:space="preserve"><value>عذرًا، نفدت كمية هذا المنتج.</value></data>
+  <data name="Only {0} available. We updated your cart." xml:space="preserve"><value>المتاح {0} فقط. تم تحديث سلتك.</value></data>
+  <data name="Some items were removed because they are no longer available." xml:space="preserve"><value>تمت إزالة بعض المنتجات لأنها لم تعد متوفرة.</value></data>
+  <data name="Some quantities were reduced to match available stock." xml:space="preserve"><value>تم تقليل بعض الكميات لتتناسب مع المخزون المتاح.</value></data>
+  <data name="Something went wrong. Please try again." xml:space="preserve"><value>حدث خطأ ما. يرجى المحاولة مرة أخرى.</value></data>
+	<!-- ===== Part 8B: checkout, payment, invoice ===== -->
+	<data name="Contact information" xml:space="preserve"><value>معلومات التواصل</value></data>
+	<data name="Phone" xml:space="preserve"><value>رقم الهاتف</value></data>
+	<data name="Delivery" xml:space="preserve"><value>التوصيل</value></data>
+	<data name="Country" xml:space="preserve"><value>الدولة</value></data>
+	<data name="United Arab Emirates" xml:space="preserve"><value>الإمارات العربية المتحدة</value></data>
+	<data name="First name" xml:space="preserve"><value>الاسم الأول</value></data>
+	<data name="Last name" xml:space="preserve"><value>اسم العائلة</value></data>
+	<data name="Address" xml:space="preserve"><value>العنوان</value></data>
+	<data name="Apartment, suite, etc. (optional)" xml:space="preserve"><value>الشقة، الجناح، إلخ (اختياري)</value></data>
+	<data name="City" xml:space="preserve"><value>المدينة</value></data>
+	<data name="Emirate" xml:space="preserve"><value>الإمارة</value></data>
+	<data name="Select emirate" xml:space="preserve"><value>اختر الإمارة</value></data>
+	<data name="Delivery cost depends on your emirate." xml:space="preserve"><value>تعتمد تكلفة التوصيل على الإمارة.</value></data>
+	<data name="Save this information for next time" xml:space="preserve"><value>احفظ هذه المعلومات للمرة القادمة</value></data>
+
+	<data name="Payment method" xml:space="preserve"><value>طريقة الدفع</value></data>
+	<data name="Credit / debit card" xml:space="preserve"><value>بطاقة ائتمان / خصم</value></data>
+	<data name="Visa and Mastercard. You enter your card details securely on the next step." xml:space="preserve"><value>فيزا وماستركارد. تُدخل بيانات بطاقتك بأمان في الخطوة التالية.</value></data>
+	<data name="Cash on delivery" xml:space="preserve"><value>الدفع عند الاستلام</value></data>
+	<data name="Pay in cash when your order arrives." xml:space="preserve"><value>ادفع نقدًا عند وصول طلبك.</value></data>
+	<data name="Card payments are not available right now." xml:space="preserve"><value>الدفع بالبطاقة غير متاح حاليًا.</value></data>
+
+	<data name="Billing address" xml:space="preserve"><value>عنوان الفواتير</value></data>
+	<data name="Billing city" xml:space="preserve"><value>مدينة الفواتير</value></data>
+	<data name="Billing emirate" xml:space="preserve"><value>إمارة الفواتير</value></data>
+	<data name="Same as shipping address" xml:space="preserve"><value>نفس عنوان الشحن</value></data>
+	<data name="Use a different billing address" xml:space="preserve"><value>استخدام عنوان فواتير مختلف</value></data>
+	<data name="Please enter your billing address." xml:space="preserve"><value>يرجى إدخال عنوان الفواتير.</value></data>
+	<data name="Please choose a valid emirate." xml:space="preserve"><value>يرجى اختيار إمارة صالحة.</value></data>
+
+	<data name="Pay now" xml:space="preserve"><value>ادفع الآن</value></data>
+	<data name="Place order" xml:space="preserve"><value>تأكيد الطلب</value></data>
+	<data name="By placing your order you agree to our" xml:space="preserve"><value>بإتمام طلبك فإنك توافق على</value></data>
+	<data name="and" xml:space="preserve"><value>و</value></data>
+
+	<data name="Order summary" xml:space="preserve"><value>ملخص الطلب</value></data>
+	<data name="Shipping" xml:space="preserve"><value>الشحن</value></data>
+	<data name="VAT ({0}%)" xml:space="preserve"><value>ضريبة القيمة المضافة ({0}%)</value></data>
+	<data name="Total" xml:space="preserve"><value>الإجمالي</value></data>
+
+	<data name="Sorry, {0} no longer has enough stock. Please review your cart." xml:space="preserve"><value>عذرًا، لم يعد لدى {0} مخزون كافٍ. يرجى مراجعة سلتك.</value></data>
+	<data name="Your discount code was removed: {0}" xml:space="preserve"><value>تمت إزالة رمز الخصم: {0}</value></data>
+	<data name="Payment is not available right now. Please try again in a few minutes." xml:space="preserve"><value>الدفع غير متاح حاليًا. يرجى المحاولة بعد بضع دقائق.</value></data>
+
+	<data name="Payment" xml:space="preserve"><value>الدفع</value></data>
+	<data name="Order" xml:space="preserve"><value>الطلب</value></data>
+	<data name="Back to checkout" xml:space="preserve"><value>العودة إلى إتمام الطلب</value></data>
+	<data name="Your card details are entered securely and never touch our server." xml:space="preserve"><value>تُدخل بيانات بطاقتك بأمان ولا تمر عبر خادمنا.</value></data>
+	<data name="Pay" xml:space="preserve"><value>ادفع</value></data>
+	<data name="Payments are processed securely by Stripe." xml:space="preserve"><value>تتم معالجة المدفوعات بأمان عبر Stripe.</value></data>
+
+	<data name="Payment failed" xml:space="preserve"><value>فشل الدفع</value></data>
+	<data name="Your payment was not completed. You can try again." xml:space="preserve"><value>لم تكتمل عملية الدفع. يمكنك المحاولة مرة أخرى.</value></data>
+	<data name="Try again" xml:space="preserve"><value>حاول مرة أخرى</value></data>
+	<data name="Confirming your payment…" xml:space="preserve"><value>جارٍ تأكيد الدفع…</value></data>
+	<data name="This usually takes a few seconds. Please don't close this page." xml:space="preserve"><value>يستغرق هذا عادةً بضع ثوانٍ. يرجى عدم إغلاق هذه الصفحة.</value></data>
+	<data name="Your payment is taking longer than usual to confirm. We'll email you as soon as it's done." xml:space="preserve"><value>يستغرق تأكيد الدفع وقتًا أطول من المعتاد. سنرسل لك رسالة بالبريد الإلكتروني فور اكتماله.</value></data>
+	<data name="Order confirmed" xml:space="preserve"><value>تم تأكيد الطلب</value></data>
+	<data name="Thank you, {0}!" xml:space="preserve"><value>شكرًا لك، {0}!</value></data>
+	<data name="Your order {0} is confirmed." xml:space="preserve"><value>تم تأكيد طلبك {0}.</value></data>
+	<data name="We sent a confirmation email to {0}." xml:space="preserve"><value>أرسلنا رسالة تأكيد إلى {0}.</value></data>
+	<data name="Paid by card" xml:space="preserve"><value>مدفوع بالبطاقة</value></data>
+	<data name="Please pay {0} in cash when your order arrives." xml:space="preserve"><value>يرجى دفع {0} نقدًا عند وصول طلبك.</value></data>
+	<data name="Estimated delivery" xml:space="preserve"><value>موعد التسليم المتوقع</value></data>
+	<data name="Delivery address" xml:space="preserve"><value>عنوان التسليم</value></data>
+	<data name="View invoice" xml:space="preserve"><value>عرض الفاتورة</value></data>
+
+	<data name="Order placed" xml:space="preserve"><value>تم استلام الطلب</value></data>
+	<data name="Your order {0} was received." xml:space="preserve"><value>تم استلام طلبك {0}.</value></data>
+	<data name="Your ProFuel order {0}" xml:space="preserve"><value>طلبك من بروفيول {0}</value></data>
+	<data name="Thank you for your order!" xml:space="preserve"><value>شكرًا لطلبك!</value></data>
+	<data name="We received your order {0}. Here is a summary." xml:space="preserve"><value>استلمنا طلبك {0}. فيما يلي ملخصه.</value></data>
+
+	<data name="Tax invoice" xml:space="preserve"><value>فاتورة ضريبية</value></data>
+	<data name="Tax registration number (TRN)" xml:space="preserve"><value>رقم التسجيل الضريبي (TRN)</value></data>
+	<data name="Invoice number" xml:space="preserve"><value>رقم الفاتورة</value></data>
+	<data name="Date" xml:space="preserve"><value>التاريخ</value></data>
+	<data name="Paid" xml:space="preserve"><value>مدفوع</value></data>
+	<data name="Pending" xml:space="preserve"><value>قيد الانتظار</value></data>
+	<data name="Bill to" xml:space="preserve"><value>الفاتورة إلى</value></data>
+	<data name="Ship to" xml:space="preserve"><value>الشحن إلى</value></data>
+	<data name="Item" xml:space="preserve"><value>المنتج</value></data>
+	<data name="Qty" xml:space="preserve"><value>الكمية</value></data>
+	<data name="Unit price" xml:space="preserve"><value>سعر الوحدة</value></data>
+	<data name="Amount" xml:space="preserve"><value>المبلغ</value></data>
+	<data name="Taxable amount" xml:space="preserve"><value>المبلغ الخاضع للضريبة</value></data>
+	<data name="Print" xml:space="preserve"><value>طباعة</value></data>
+	<data name="All amounts are in UAE dirhams (AED)." xml:space="preserve"><value>جميع المبالغ بالدرهم الإماراتي (AED).</value></data>
+	<data name="You haven't placed any orders yet." xml:space="preserve"><value>لم تقم بأي طلبات بعد.</value></data>
+	<data name="Placed on" xml:space="preserve"><value>تاريخ الطلب</value></data>
+	<data name="View details" xml:space="preserve"><value>عرض التفاصيل</value></data>
+	<data name="Payment pending" xml:space="preserve"><value>الدفع قيد الانتظار</value></data>
+	<data name="Complete payment" xml:space="preserve"><value>إكمال الدفع</value></data>
+	<data name="Order {0}" xml:space="preserve"><value>الطلب {0}</value></data>
+	<data name="Order status" xml:space="preserve"><value>حالة الطلب</value></data>
+	<data name="This order was cancelled." xml:space="preserve"><value>تم إلغاء هذا الطلب.</value></data>
+	<data name="Invoice" xml:space="preserve"><value>الفاتورة</value></data>
+	<data name="Back to my orders" xml:space="preserve"><value>العودة إلى طلباتي</value></data>
+
+	<data name="Processing" xml:space="preserve"><value>قيد المعالجة</value></data>
+	<data name="Shipped" xml:space="preserve"><value>تم الشحن</value></data>
+	<data name="On the way" xml:space="preserve"><value>في الطريق</value></data>
+	<data name="Delivered" xml:space="preserve"><value>تم التسليم</value></data>
+	<data name="Cancelled" xml:space="preserve"><value>ملغي</value></data>
+
+	<data name="Notifications" xml:space="preserve"><value>الإشعارات</value></data>
+	<data name="No notifications yet." xml:space="preserve"><value>لا توجد إشعارات بعد.</value></data>
+	<data name="Mark all as read" xml:space="preserve"><value>تحديد الكل كمقروء</value></data>
+	<data name="New" xml:space="preserve"><value>جديد</value></data>
+
+	<data name="Order update" xml:space="preserve"><value>تحديث الطلب</value></data>
+	<data name="Your order {0} is being processed." xml:space="preserve"><value>طلبك {0} قيد المعالجة.</value></data>
+	<data name="Your order {0} has been shipped." xml:space="preserve"><value>تم شحن طلبك {0}.</value></data>
+	<data name="Your order {0} is on the way." xml:space="preserve"><value>طلبك {0} في الطريق إليك.</value></data>
+	<data name="Your order {0} was delivered. Enjoy!" xml:space="preserve"><value>تم تسليم طلبك {0}. نتمنى لك الاستمتاع!</value></data>
+	<data name="Your order {0} was cancelled." xml:space="preserve"><value>تم إلغاء طلبك {0}.</value></data>
+	<data name="View order" xml:space="preserve"><value>عرض الطلب</value></data>
+	<data name="Update on your ProFuel order {0}" xml:space="preserve"><value>تحديث بشأن طلبك من بروفيول {0}</value></data>
+
+	<data name="Back in stock" xml:space="preserve"><value>عاد للتوفر</value></data>
+	<data name="{0} is back in stock." xml:space="preserve"><value>{0} عاد للتوفر.</value></data>
+	<data name="{0} is back in stock at ProFuel" xml:space="preserve"><value>{0} عاد للتوفر في بروفيول</value></data>
+	<data name="Good news!" xml:space="preserve"><value>أخبار سارة!</value></data>
+	<data name="View product" xml:space="preserve"><value>عرض المنتج</value></data>
+	
+	<data name="Contact us" xml:space="preserve"><value>تواصل معنا</value></data>
+	<data name="Questions about an order or a flavor? Send us a message." xml:space="preserve"><value>لديك سؤال عن طلب أو نكهة؟ أرسل لنا رسالة.</value></data>
+	<data name="Name" xml:space="preserve"><value>الاسم</value></data>
+	<data name="Comment" xml:space="preserve"><value>رسالتك</value></data>
+	<data name="Send message" xml:space="preserve"><value>إرسال الرسالة</value></data>
+	<data name="Thank you! We received your message and will reply soon." xml:space="preserve"><value>شكرًا لك! استلمنا رسالتك وسنرد عليك قريبًا.</value></data>
+
+	<data name="Change password" xml:space="preserve"><value>تغيير كلمة المرور</value></data>
+	<data name="Current password" xml:space="preserve"><value>كلمة المرور الحالية</value></data>
+	<data name="New password" xml:space="preserve"><value>كلمة المرور الجديدة</value></data>
+	<data name="Your password was changed." xml:space="preserve"><value>تم تغيير كلمة المرور.</value></data>
+	<data name="Your account uses Google login and has no password yet. You can set one with the link below." xml:space="preserve"><value>حسابك يستخدم تسجيل الدخول عبر جوجل وليس له كلمة مرور بعد. يمكنك إنشاء واحدة عبر الرابط أدناه.</value></data>
+
+	<data name="Page not found" xml:space="preserve"><value>الصفحة غير موجودة</value></data>
+	<data name="The page you are looking for doesn't exist or was moved." xml:space="preserve"><value>الصفحة التي تبحث عنها غير موجودة أو تم نقلها.</value></data>
+	<data name="Too many requests" xml:space="preserve"><value>طلبات كثيرة جدًا</value></data>
+	<data name="Please wait a few minutes and try again." xml:space="preserve"><value>يرجى الانتظار بضع دقائق ثم المحاولة مرة أخرى.</value></data>
+	<data name="Something went wrong" xml:space="preserve"><value>حدث خطأ ما</value></data>
+	<data name="Please try again in a moment." xml:space="preserve"><value>يرجى المحاولة مرة أخرى بعد لحظات.</value></data>
+
+	<data name="I have an account" xml:space="preserve"><value>لدي حساب</value></data>
+	<data name="Log in to use your saved details and see your orders and tracking." xml:space="preserve"><value>سجّل الدخول لاستخدام بياناتك المحفوظة ومتابعة طلباتك وتتبعها.</value></data>
+	<data name="Continue as a guest" xml:space="preserve"><value>المتابعة كزائر</value></data>
+	<data name="No account needed. We will email you your order confirmation and every update." xml:space="preserve"><value>لا حاجة لحساب. سنرسل لك تأكيد الطلب وكل تحديث عبر البريد الإلكتروني.</value></data>
+	<data name="Guest order: we will email you your confirmation and every update (shipped, on the way, delivered)." xml:space="preserve"><value>طلب كزائر: سنرسل لك التأكيد وكل تحديث (تم الشحن، في الطريق، تم التسليم) عبر البريد الإلكتروني.</value></data>
+	<data name="Since you ordered as a guest, we will email you every update about this order (shipped, on the way, delivered)." xml:space="preserve"><value>بما أنك طلبت كزائر، سنرسل لك كل تحديث بشأن هذا الطلب (تم الشحن، في الطريق، تم التسليم) عبر البريد الإلكتروني.</value></data>
+	<data name="Account created" xml:space="preserve"><value>تم إنشاء الحساب</value></data>
+	<data name="Your account is ready. You can log in now." xml:space="preserve"><value>حسابك جاهز. يمكنك تسجيل الدخول الآن.</value></data>
+	<data name="Demo payment mode: no real money is taken. Type any card details." xml:space="preserve"><value>وضع الدفع التجريبي: لا يتم خصم أي مبلغ حقيقي. اكتب أي بيانات بطاقة.</value></data>
+	<data name="Card number" xml:space="preserve"><value>رقم البطاقة</value></data>
+	<data name="Expiry" xml:space="preserve"><value>تاريخ الانتهاء</value></data>
+	<data name="Security code" xml:space="preserve"><value>رمز الأمان</value></data>
+	<data name="Name on card" xml:space="preserve"><value>الاسم على البطاقة</value></data>
+	<data name="Pay (demo)" xml:space="preserve"><value>ادفع (تجريبي)</value></data>
+	<data name="By paying you agree to our" xml:space="preserve"><value>بإتمام الدفع فإنك توافق على</value></data>
+	
+	<data name="Available offers" xml:space="preserve"><value>العروض المتاحة</value></data>
+	<data name="{0}% off" xml:space="preserve"><value>خصم {0}%</value></data>
+	<data name="First order only" xml:space="preserve"><value>للطلب الأول فقط</value></data>
+	<data name="Ends" xml:space="preserve"><value>ينتهي</value></data>
+	<data name="Apply an offer before you fill in the form below." xml:space="preserve"><value>طبّق العرض قبل تعبئة النموذج أدناه.</value></data>
+
+	<data name="Test mode: no real money is taken. Real cards do not work here." xml:space="preserve"><value>وضع الاختبار: لا يتم خصم أي مبلغ حقيقي. البطاقات الحقيقية لا تعمل هنا.</value></data>
+	<data name="Test card" xml:space="preserve"><value>بطاقة الاختبار</value></data>
+	<data name="Expiry: any future date, for example 12/34. Security code: any 3 digits, for example 123." xml:space="preserve"><value>تاريخ الانتهاء: أي تاريخ مستقبلي مثل 12/34. رمز الأمان: أي 3 أرقام مثل 123.</value></data>
+	<data name="Card that gets declined (to test a failed payment)" xml:space="preserve"><value>بطاقة ترفض الدفع (لاختبار فشل الدفع)</value></data>
+</root>

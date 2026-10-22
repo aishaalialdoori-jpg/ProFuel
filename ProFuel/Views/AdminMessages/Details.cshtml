@@ -1,0 +1,26 @@
+﻿@model ContactMessage
+@using System.Globalization
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Message from " + Model.Name;
+}
+
+<section class="admin-card" style="max-width:720px">
+    <dl class="kv">
+        <div><dt>Name</dt><dd>@Model.Name</dd></div>
+        <div><dt>Email</dt><dd dir="ltr"><a href="mailto:@Model.Email">@Model.Email</a></dd></div>
+        @if (!string.IsNullOrWhiteSpace(Model.Phone))
+        {
+            <div><dt>Phone</dt><dd dir="ltr">@Model.Phone</dd></div>
+        }
+        <div><dt>Received</dt><dd dir="ltr">@Model.CreatedAt.AddHours(4).ToString("d MMM yyyy HH:mm", CultureInfo.InvariantCulture)</dd></div>
+    </dl>
+
+    <h3>Message</h3>
+    <div class="message-body">@Model.Comment</div>
+
+    <div class="admin-toolbar" style="margin-top:1rem">
+        <a class="btn-pf" href="mailto:@Model.Email?subject=Re: your message to ProFuel">Reply by email</a>
+        <a class="btn-pf btn-pf-outline" href="~/Admin/Messages">Back to messages</a>
+    </div>
+</section>

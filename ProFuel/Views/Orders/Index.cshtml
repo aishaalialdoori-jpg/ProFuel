@@ -1,0 +1,82 @@
+﻿@model OrderListViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = T["My orders"].Value;
+}
+
+<div class="container-pf catalog">
+    <h1 class="page-title">@T["My orders"]</h1>
+
+    @if (Model.TotalCount == 0)
+    {
+        <div class="empty-state">
+            <p>@T["You haven't placed any orders yet."]</p>
+            <a class="btn-pf" href="~/Products">@T["Shop Now"]</a>
+        </div>
+    }
+    else
+    {
+        <div class="order-list">
+            @foreach (var order in Model.Orders)
+            {
+                var detailsUrl = Url.Content("~/Orders/" + order.OrderNumber);
+                var paymentText = order.PaymentStatus == PaymentStatus.Paid ? T["Paid"].Value
+                                : order.PaymentMethod == PaymentMethod.CashOnDelivery ? T["Cash on delivery"].Value
+                                : T["Payment pending"].Value;
+
+                <article class="order-card @(order.Status == OrderStatus.Cancelled ? "cancelled" : "")">
+                    <div class="order-card-head">
+                        <div>
+                            <a class="order-number" href="@detailsUrl" dir="ltr">@order.OrderNumber</a>
+                            <div class="text-muted-pf">
+                                @T["Placed on"]
+                                <span dir="ltr">@order.CreatedAt.AddHours(4).ToString("d MMM yyyy", CultureInfo.InvariantCulture)</span>
+                            </div>
+                        </div>
+                        <partial name="_OrderStatusBadge" model="order.Status" />
+                    </div>
+
+                    <ul class="order-items">
+                        @foreach (var item in order.Items.Take(3))
+                        {
+                            <li>@item.ProductName · @item.VariantName <span class="text-muted-pf" dir="ltr">× @item.Quantity</span></li>
+                        }
+                        @if (order.Items.Count > 3)
+                        {
+                            <li class="text-muted-pf">+ @(order.Items.Count - 3)</li>
+                        }
+                    </ul>
+
+                    <div class="order-card-foot">
+                        <div>
+                            <strong dir="ltr">@Money.Format(order.Total)</strong>
+                            <span class="text-muted-pf"> · @paymentText</span>
+                        </div>
+                        <div class="order-actions">
+                            <a class="btn-pf" href="@detailsUrl">@T["View details"]</a>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="pagination-pf" aria-label="@T["Pagination"]">
+                @if (Model.Page > 1)
+                {
+                    <a class="page-link-pf" rel="prev" href="~/Orders?page=@(Model.Page - 1)">@T["Previous"]</a>
+                }
+                @for (var i = 1; i <= Model.TotalPages; i++)
+                {
+                    <a class="page-link-pf @(i == Model.Page ? "active" : "")" href="~/Orders?page=@i"
+                       aria-current="@(i == Model.Page ? "page" : null)">@i</a>
+                }
+                @if (Model.Page < Model.TotalPages)
+                {
+                    <a class="page-link-pf" rel="next" href="~/Orders?page=@(Model.Page + 1)">@T["Next"]</a>
+                }
+            </nav>
+        }
+    }
+</div>

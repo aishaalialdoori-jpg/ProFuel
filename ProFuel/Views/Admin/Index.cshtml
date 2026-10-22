@@ -1,0 +1,148 @@
+﻿@model AdminDashboardViewModel
+@using System.Globalization
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Dashboard";
+    var inv = CultureInfo.InvariantCulture;
+    var maxDay = Model.Days.Count > 0 ? Model.Days.Max(d => d.Total) : 0;
+    var statusOrder = new[] { OrderStatus.Processing, OrderStatus.Shipped, OrderStatus.OnTheWay, OrderStatus.Delivered };
+}
+
+<div class="stat-grid">
+    <div class="stat-card accent">
+        <div class="label">Sales, last 30 days</div>
+        <div class="value" dir="ltr">@Money.Format(Model.Sales30)</div>
+        <div class="sub">@Model.Orders30 orders · average <span dir="ltr">@Money.Format(Model.AverageOrder)</span></div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Sales, all time</div>
+        <div class="value" dir="ltr">@Money.Format(Model.SalesAll)</div>
+        <div class="sub">@Model.OrdersAll orders</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">VAT, last 30 days</div>
+        <div class="value" dir="ltr">@Money.Format(Model.Vat30)</div>
+        <div class="sub">included in sales</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Orders to process</div>
+        <div class="value">@Model.ToProcess</div>
+        <div class="sub"><a href="~/Admin/Orders?status=Processing">Open orders →</a></div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Customers</div>
+        <div class="value">@Model.Customers</div>
+        <div class="sub">@Model.CancelledCount cancelled orders</div>
+    </div>
+</div>
+
+<div class="dash-grid">
+    <section class="admin-card">
+        <h2>Sales, last 14 days</h2>
+        <div class="chart" role="img" aria-label="Bar chart of sales for the last 14 days">
+            @foreach (var day in Model.Days)
+            {
+                var height = maxDay > 0 ? Math.Max(2, (int)Math.Round(day.Total / maxDay * 100)) : 2;
+                <div class="col" title="@day.Date.ToString("d MMM", inv): @Money.Format(day.Total)">
+                    <div class="bar @(day.Total == 0 ? "zero" : "")" style="height:@(height)%"></div>
+                    <div class="lbl">@day.Date.ToString("d/M", inv)</div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="admin-card">
+        <h2>Orders by status</h2>
+        <ul class="status-list">
+            @foreach (var status in statusOrder)
+            {
+                <li>
+                    <span><partial name="_OrderStatusBadge" model="status" /></span>
+                    <a href="~/Admin/Orders?status=@status"><strong>@(Model.ByStatus.TryGetValue(status, out var count) ? count : 0)</strong></a>
+                </li>
+            }
+            <li>
+                <span><partial name="_OrderStatusBadge" model="OrderStatus.Cancelled" /></span>
+                <a href="~/Admin/Orders?status=Cancelled"><strong>@Model.CancelledCount</strong></a>
+            </li>
+        </ul>
+    </section>
+</div>
+
+<section class="admin-card">
+    <h2>Low-stock alerts <span class="hint">(@Model.LowStockThreshold or fewer in stock)</span></h2>
+    @if (Model.LowStock.Count == 0)
+    {
+        <p class="hint">Every size has enough stock.</p>
+    }
+    else
+    {
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead><tr><th>Product</th><th>Size</th><th>SKU</th><th class="num">In stock</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var item in Model.LowStock)
+                    {
+                        <tr>
+                            <td>@item.ProductName</td>
+                            <td>@item.Size</td>
+                            <td dir="ltr">@item.Sku</td>
+                            <td class="num">
+                                @if (item.Stock <= 0)
+                                {
+                                    <span class="pill pill-bad">Out of stock</span>
+                                }
+                                else
+                                {
+
+                                    <span class="pill pill-warn">@item.Stock left</span>
+                                }
+                            </td>
+                            <td class="actions"><a class="btn-pf btn-pf-outline btn-sm-pf" href="~/Admin/Products/Edit/@item.ProductId">Restock</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+
+<div class="dash-grid">
+    <section class="admin-card">
+        <h2>Top products</h2>
+        @if (Model.TopProducts.Count == 0)
+        {
+            <p class="hint">No sales yet.</p>
+        }
+        else
+        {
+            <ul class="status-list">
+                @foreach (var product in Model.TopProducts)
+                {
+                    <li><a href="~/Admin/Products/Edit/@product.Id">@product.Name</a><strong>@product.SalesCount sold</strong></li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="admin-card">
+        <h2>Latest orders</h2>
+        @if (Model.Latest.Count == 0)
+        {
+            <p class="hint">No orders yet.</p>
+        }
+        else
+        {
+            <ul class="status-list">
+                @foreach (var order in Model.Latest)
+                {
+                    <li>
+                        <a href="~/Admin/Orders/@order.OrderNumber" dir="ltr">@order.OrderNumber</a>
+                        <span dir="ltr">@Money.Format(order.Total)</span>
+                        <partial name="_OrderStatusBadge" model="order.Status" />
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+</div>

@@ -1,0 +1,104 @@
+﻿@model OrderDetailsViewModel
+@using System.Globalization
+@{
+    var order = Model.Order;
+    ViewData["Title"] = T["Order {0}", order.OrderNumber].Value;
+
+    var cancelled = order.Status == OrderStatus.Cancelled;
+    var currentStep = (int)order.Status;      // 0 Processing, 1 Shipped, 2 On the way, 3 Delivered
+
+    var steps = new[]
+    {
+        T["Processing"].Value,
+        T["Shipped"].Value,
+        T["On the way"].Value,
+        T["Delivered"].Value
+    };
+
+    var paymentText = order.PaymentStatus == PaymentStatus.Paid
+        ? (order.PaymentMethod == PaymentMethod.CashOnDelivery ? T["Cash on delivery"].Value + " · " + T["Paid"].Value : T["Paid by card"].Value)
+        : order.PaymentMethod == PaymentMethod.CashOnDelivery ? T["Cash on delivery"].Value
+        : T["Payment pending"].Value;
+}
+
+<div class="container-pf catalog">
+
+    <nav class="breadcrumb-pf" aria-label="@T["Breadcrumb"]">
+        <a href="~/Orders">@T["My orders"]</a> <span aria-hidden="true">/</span>
+        <span dir="ltr">@order.OrderNumber</span>
+    </nav>
+
+    <div class="order-head">
+        <h1 class="page-title" style="margin:0">@T["Order {0}", order.OrderNumber]</h1>
+        <partial name="_OrderStatusBadge" model="order.Status" />
+    </div>
+    <p class="text-muted-pf">
+        @T["Placed on"]
+        <span dir="ltr">@order.CreatedAt.AddHours(4).ToString("d MMM yyyy", CultureInfo.InvariantCulture)</span>
+    </p>
+
+    @if (cancelled)
+    {
+        <div class="cancel-banner" role="status">@T["This order was cancelled."]</div>
+    }
+    else
+    {
+        <section class="checkout-section">
+            <h2>@T["Order status"]</h2>
+
+            <ol class="tracker" aria-label="@T["Order status"]">
+                @for (var i = 0; i < steps.Length; i++)
+                {
+                    var state = i < currentStep || (i == currentStep && currentStep == 3) ? "done"
+                              : i == currentStep ? "current" : "";
+                    <li class="@state" aria-current="@(i == currentStep ? "step" : null)">
+                        <span class="dot">@(state == "done" ? "✓" : (i + 1).ToString())</span>
+                        <span class="tracker-label">@steps[i]</span>
+                    </li>
+                }
+            </ol>
+
+            @if (currentStep < 3 && order.EstimatedDeliveryDate.HasValue)
+            {
+                <p class="tracker-eta">
+                    @T["Estimated delivery"]:
+                    <strong dir="ltr">@order.EstimatedDeliveryDate.Value.ToString("d MMM yyyy", CultureInfo.InvariantCulture)</strong>
+                </p>
+            }
+        </section>
+    }
+
+    @if (Model.CanPay)
+    {
+        <div class="pay-banner">
+            <span>@T["Payment pending"]</span>
+            <a class="btn-pf" href="@Model.PayUrl">@T["Complete payment"]</a>
+        </div>
+    }
+
+    <div class="checkout-layout">
+        <div class="checkout-main">
+            <section class="checkout-section">
+                <h2>@T["Delivery address"]</h2>
+                <p>
+                    @order.FirstName @order.LastName<br />
+                    @order.Address@(string.IsNullOrWhiteSpace(order.Apartment) ? "" : ", " + order.Apartment)<br />
+                    @order.City, @order.Emirate<br />
+                    <span dir="ltr">@order.Phone</span>
+                </p>
+
+                <h2>@T["Payment"]</h2>
+                <p>@paymentText</p>
+            </section>
+
+            <div class="result-actions" style="justify-content:flex-start">
+                <a class="btn-pf" href="@Model.InvoiceUrl" target="_blank" rel="noopener">@T["Invoice"]</a>
+                <a class="btn-pf btn-pf-outline" href="~/Orders">@T["Back to my orders"]</a>
+            </div>
+        </div>
+
+        <aside class="checkout-summary">
+            <partial name="_OrderSummary" model="order" />
+        </aside>
+    </div>
+</div>

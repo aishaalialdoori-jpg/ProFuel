@@ -1,0 +1,40 @@
+﻿@using Microsoft.Extensions.Options
+@inject IOptions<StoreSettings> Store
+@{
+    var s = Store.Value;
+    var days = s.EstimatedDeliveryDays;
+    var westDays = s.EstimatedDeliveryDays + s.WesternExtraDays;
+    var vatPercent = (s.VatRate * 100m).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+    ViewData["Title"] = T["Shipping policy"].Value;
+}
+
+<div class="container-pf policy">
+    <h1 class="page-title">@T["Shipping policy"]</h1>
+
+    @if (Lang.IsArabic)
+    {
+        <p class="text-muted-pf">آخر تحديث: أكتوبر 2026</p>
+        <ul>
+            <li>نوصل إلى جميع إمارات الدولة.</li>
+            <li><strong>رسوم التوصيل:</strong> <span dir="ltr">@Money.Format(s.StandardShipping)</span> لمعظم الإمارات و<span dir="ltr">@Money.Format(s.WesternShipping)</span> للمنطقة الغربية في أبوظبي (الظفرة). تظهر الرسوم الدقيقة عند إتمام الطلب قبل الدفع.</li>
+            <li><strong>موعد التسليم المتوقع:</strong> حوالي @days أيام بعد تقديم الطلب (@westDays أيام للمنطقة الغربية). هذا الموعد تقديري وليس مضمونًا.</li>
+            <li><strong>الضريبة:</strong> الأسعار المعروضة بدون ضريبة القيمة المضافة. تُضاف ضريبة القيمة المضافة (@vatPercent%) على المنتجات ورسوم التوصيل عند إتمام الطلب.</li>
+            <li><strong>تتبّع الطلب:</strong> سجّل الدخول وافتح «طلباتي» لمتابعته من «قيد المعالجة» إلى «تم الشحن» ثم «في الطريق» و«تم التسليم». نرسل لك أيضًا رسالة بريد إلكتروني عند كل مرحلة.</li>
+            <li><strong>الدفع عند الاستلام:</strong> ادفع للمندوب إجمالي المبلغ الظاهر في طلبك عند وصوله.</li>
+            <li>يرجى التأكد من صحة العنوان ورقم الهاتف ليتمكن المندوب من الوصول إليك.</li>
+        </ul>
+    }
+    else
+    {
+        <p class="text-muted-pf">Last updated: October 2026</p>
+        <ul>
+            <li>We deliver to all emirates of the UAE.</li>
+            <li><strong>Delivery fee:</strong> <span dir="ltr">@Money.Format(s.StandardShipping)</span> for most emirates and <span dir="ltr">@Money.Format(s.WesternShipping)</span> for the Abu Dhabi Western Region (Al Dhafra). The exact fee is shown at checkout before you pay.</li>
+            <li><strong>Estimated delivery:</strong> about @days days after you place your order (@westDays days for the Western Region). This is an estimate, not a guarantee.</li>
+            <li><strong>Tax:</strong> prices are shown without VAT. VAT (@vatPercent%) is added to your products and the delivery fee at checkout.</li>
+            <li><strong>Tracking:</strong> log in and open My orders to follow your order from Processing to Shipped, On the way, and Delivered. We also email you at each step.</li>
+            <li><strong>Cash on delivery:</strong> pay the courier the total amount shown on your order when it arrives.</li>
+            <li>Please make sure your address and phone number are correct so the courier can reach you.</li>
+        </ul>
+    }
+</div>

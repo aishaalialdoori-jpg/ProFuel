@@ -1,0 +1,130 @@
+﻿@model Order
+@using System.Globalization
+@using Microsoft.Extensions.Options
+@inject IOptions<StoreSettings> Store
+@{
+    Layout = null;
+    var s = Store.Value;
+    var vatPercent = (s.VatRate * 100m).ToString("0.##", CultureInfo.InvariantCulture);
+    var isRtl = Lang.IsRtl;
+    var billingAddress = Model.BillingSameAsShipping
+        ? $"{Model.Address}{(string.IsNullOrWhiteSpace(Model.Apartment) ? "" : ", " + Model.Apartment)}, {Model.City}, {Model.Emirate}"
+        : $"{Model.BillingAddress}, {Model.BillingCity}, {Model.BillingEmirate}";
+    var shippingAddress = $"{Model.Address}{(string.IsNullOrWhiteSpace(Model.Apartment) ? "" : ", " + Model.Apartment)}, {Model.City}, {Model.Emirate}, {Model.Country}";
+    var taxable = Model.Subtotal - Model.DiscountAmount + Model.ShippingCost;
+    // UAE time = UTC + 4
+    var invoiceDate = Model.CreatedAt.AddHours(4).ToString("d MMM yyyy", CultureInfo.InvariantCulture);
+}
+<!DOCTYPE html>
+<html lang="@(isRtl ? "ar" : "en")" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>@T["Tax invoice"] @Model.OrderNumber</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 24px; background: #FAF7F2; color: #111; font-family: Inter, Cairo, Arial, sans-serif; line-height: 1.5; }
+        .sheet { max-width: 820px; margin: 0 auto; padding: 36px; background: #fff; border: 1px solid #E7E2D9; border-radius: 12px; }
+        .head { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 3px solid #FF5A1F; }
+        .brand { font-size: 32px; font-weight: 800; letter-spacing: 2px; direction: ltr; }
+        .brand span { color: #FF5A1F; }
+        h1 { margin: 0 0 4px; font-size: 24px; }
+        .meta { text-align: end; font-size: 14px; }
+        .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0; font-size: 14px; }
+        .cols h2 { margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6B7280; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th { padding: 10px 8px; background: #0D0D0D; color: #fff; text-align: start; font-weight: 600; }
+        td { padding: 10px 8px; border-bottom: 1px solid #E7E2D9; }
+        .num { text-align: end; white-space: nowrap; direction: ltr; }
+        .totals { width: 100%; margin-top: 16px; }
+        .totals td { border: 0; padding: 4px 8px; }
+        .totals .grand td { border-top: 2px solid #111; font-weight: 800; font-size: 16px; padding-top: 10px; }
+        .foot { margin-top: 28px; font-size: 12px; color: #6B7280; }
+        .actions { max-width: 820px; margin: 0 auto 16px; text-align: end; }
+        button { padding: 10px 22px; background: #FF5A1F; border: 0; border-radius: 8px; color: #0D0D0D; font-weight: 700; cursor: pointer; }
+        @@media print { body { background: #fff; padding: 0; } .sheet { border: 0; } .actions { display: none; } }
+        @@media (max-width: 600px) { .cols { grid-template-columns: 1fr; } .sheet { padding: 20px; } }
+    </style>
+</head>
+<body>
+    <div class="actions"><button type="button" onclick="window.print()">@T["Print"]</button></div>
+
+    <div class="sheet">
+        <div class="head">
+            <div>
+                <div class="brand">PRO<span>FUEL</span></div>
+                <div style="font-size:14px;">
+                    <strong>@s.CompanyName</strong><br />
+                    @s.CompanyAddress
+                    @if (!string.IsNullOrWhiteSpace(s.TaxRegistrationNumber))
+                    {
+                        <br /><span>@T["Tax registration number (TRN)"]: <strong dir="ltr">@s.TaxRegistrationNumber</strong></span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(s.SupportEmail))
+                    {
+                        <br /><span dir="ltr">@s.SupportEmail</span>
+                    }
+                </div>
+            </div>
+            <div class="meta">
+                <h1>@T["Tax invoice"]</h1>
+                <div>@T["Invoice number"]: <strong dir="ltr">@Model.OrderNumber</strong></div>
+                <div>@T["Date"]: <span dir="ltr">@invoiceDate</span></div>
+                <div>@T["Payment"]: @(Model.PaymentMethod == PaymentMethod.CashOnDelivery ? T["Cash on delivery"] : T["Credit / debit card"])
+                    · @(Model.PaymentStatus == PaymentStatus.Paid ? T["Paid"] : T["Pending"])</div>
+            </div>
+        </div>
+
+        <div class="cols">
+            <div>
+                <h2>@T["Bill to"]</h2>
+                <strong>@Model.FirstName @Model.LastName</strong><br />
+                @billingAddress<br />
+                <span dir="ltr">@Model.Email · @Model.Phone</span>
+            </div>
+            <div>
+                <h2>@T["Ship to"]</h2>
+                <strong>@Model.FirstName @Model.LastName</strong><br />
+                @shippingAddress
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>@T["Item"]</th>
+                    <th class="num">@T["Qty"]</th>
+                    <th class="num">@T["Unit price"]</th>
+                    <th class="num">@T["Amount"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>@item.ProductName · @item.VariantName</td>
+                        <td class="num">@item.Quantity</td>
+                        <td class="num">@Money.Format(item.UnitPrice)</td>
+                        <td class="num">@Money.Format(item.LineTotal)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <table class="totals">
+            <tr><td>@T["Subtotal"]</td><td class="num">@Money.Format(Model.Subtotal)</td></tr>
+            @if (Model.DiscountAmount > 0)
+            {
+                <tr><td>@T["Discount"]</td><td class="num">−@Money.Format(Model.DiscountAmount)</td></tr>
+            }
+            <tr><td>@T["Shipping"]</td><td class="num">@Money.Format(Model.ShippingCost)</td></tr>
+            <tr><td>@T["Taxable amount"]</td><td class="num">@Money.Format(taxable)</td></tr>
+            <tr><td>@T["VAT ({0}%)", vatPercent]</td><td class="num">@Money.Format(Model.VatAmount)</td></tr>
+            <tr class="grand"><td>@T["Total"]</td><td class="num">@Money.Format(Model.Total)</td></tr>
+        </table>
+
+        <p class="foot">@T["All amounts are in UAE dirhams (AED)."]</p>
+    </div>
+</body>
+</html>
